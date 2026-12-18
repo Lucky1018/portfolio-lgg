@@ -1,4 +1,4 @@
-# Portfolio — Luc GUIGUEMDE
+# Portfolio - Luc GUIGUEMDE
 
 Site personnel construit avec **Next.js 16** (App Router, export statique), **Tailwind CSS 4**, **GSAP 3** et **Lenis**.
 Direction artistique « Engineering meets Editorial Design » : graphite, blanc cassé, accent cuivre ;

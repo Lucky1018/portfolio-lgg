@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/projets/[slug]">)
   const { slug } = await params;
   const p = projectBySlug(slug);
   if (!p) return {};
-  const title = `${p.title} — ${p.tagline}`;
+  const title = `${p.title} - ${p.tagline}`;
   return {
     title,
     description: p.summary,

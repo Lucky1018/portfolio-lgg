@@ -3,7 +3,7 @@
 
 /* ============================================================
    « Engineering meets Editorial Design »
-   Jetons de couleur — contrastes vérifiés (WCAG AA) dans les deux thèmes.
+   Jetons de couleur - contrastes vérifiés (WCAG AA) dans les deux thèmes.
    --copper sert aux aplats et aux tracés ; --copper-fg au texte accentué.
    ============================================================ */
 :root,
@@ -14,7 +14,7 @@
   --rule: #2a2f35;
   --strong: #3d434a;
   --fg: #f5f4f0; /* blanc cassé */
-  --muted: #92979d; /* gris secondaire — 6,2:1 sur le fond */
+  --muted: #92979d; /* gris secondaire - 6,2:1 sur le fond */
   --copper: #d9824b; /* orange cuivre */
   --copper-fg: #d9824b; /* 6,4:1 sur le fond */
   --on-copper: #111315;
@@ -191,7 +191,7 @@ main[tabindex="-1"]:focus {
 }
 }
 
-/* Éléments masqués avant leur apparition — révélés par GSAP.
+/* Éléments masqués avant leur apparition - révélés par GSAP.
    Sans JavaScript ou avec « réduire les animations », tout reste visible. */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal],

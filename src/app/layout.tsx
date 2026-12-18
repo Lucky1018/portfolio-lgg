@@ -9,11 +9,11 @@ const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap" });
 
-const title = `${profile.fullName} — ${profile.title}`;
+const title = `${profile.fullName} - ${profile.title}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: `%s — ${profile.firstName} ${profile.lastName}` },
+  title: { default: title, template: `%s - ${profile.firstName} ${profile.lastName}` },
   description: profile.seoDescription,
   applicationName: `${profile.firstName} ${profile.lastName}`,
   authors: [{ name: profile.fullName, url: site.url }],
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         {/* Avant le premier affichage : applique le thème choisi (sans clignotement)
-            et ajoute la classe « js » — les éléments animés ne sont masqués que si
+            et ajoute la classe « js » - les éléments animés ne sont masqués que si
             JavaScript est disponible. */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>

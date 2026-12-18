@@ -1,5 +1,5 @@
 // ============================================================
-//  Contenu du portfolio — modifie ce fichier pour mettre à jour le site.
+//  Contenu du portfolio - modifie ce fichier pour mettre à jour le site.
 //  Aucune connaissance de React n'est nécessaire ici.
 //  Règle : uniquement des informations réelles. Un champ laissé vide
 //  (ou absent) n'est simplement pas affiché.
@@ -151,10 +151,10 @@ export const expertise: { id: string; title: string; summary: string; items: str
 
 export const experiences = [
   {
-    role: "Architecte Solution — Chef de projet",
+    role: "Architecte Solution - Chef de projet",
     company: "IT CENTREX",
     place: "Abidjan",
-    period: "Août 2022 — aujourd'hui",
+    period: "Août 2022 - aujourd'hui",
     start: "2022-08",
     current: true,
     summary:
@@ -172,9 +172,9 @@ export const experiences = [
   },
   {
     role: "Développeur Web",
-    company: "LB-Expertise",
+    company: "LB Expertise",
     place: "Abidjan",
-    period: "Août 2020 — novembre 2020",
+    period: "Août 2020 - novembre 2020",
     start: "2020-08",
     current: false,
     summary: "Réalisation de sites web et de supports de communication.",
@@ -189,7 +189,7 @@ export const experiences = [
     role: "Développeur Web et Mobile",
     company: "Quazzars SA",
     place: "Abidjan",
-    period: "Janvier 2019 — septembre 2019",
+    period: "Janvier 2019 - septembre 2019",
     start: "2019-01",
     current: false,
     summary: "Développement d'applications web et mobiles.",
@@ -329,7 +329,7 @@ export const projects: Project[] = [
     title: "Hertys Energies",
     tagline: "Site web de l'entreprise",
     sector: "Énergie",
-    company: "LB-Expertise",
+    company: "LB Expertise",
     period: "2020",
     summary: "Site web de l'entreprise Hertys Energies.",
     role: "Réalisation du site",
@@ -358,9 +358,9 @@ export const education = [
 ];
 
 export const volunteering = [
-  { role: "Responsable commission presse et communication", org: "Paroisse Saint Joseph Artisan, Attécoubé", period: "2016 — aujourd'hui" },
-  { role: "Responsable Jeunesse Étudiante Catholique", org: "Paroisse Saint Joseph Artisan, Attécoubé", period: "2015 — 2017" },
-  { role: "Secrétaire général JEC", org: "Paroisse Saint Joseph Artisan, Attécoubé", period: "2013 — 2015" },
+  { role: "Responsable commission presse et communication", org: "Paroisse Saint Joseph Artisan, Attécoubé", period: "2016 - aujourd'hui" },
+  { role: "Responsable Jeunesse Étudiante Catholique", org: "Paroisse Saint Joseph Artisan, Attécoubé", period: "2015 - 2017" },
+  { role: "Secrétaire général JEC", org: "Paroisse Saint Joseph Artisan, Attécoubé", period: "2013 - 2015" },
 ];
 
 export const interests = ["Lecture", "Musique", "Cinéma"];

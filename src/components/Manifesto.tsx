@@ -30,7 +30,7 @@ function Layers({ level, total }: { level: number; total: number }) {
 
 /**
  * Manifeste : la vision en deux phrases, puis les principes, du cœur métier
- * vers l'extérieur — chaque pictogramme montre la couche concernée.
+ * vers l'extérieur - chaque pictogramme montre la couche concernée.
  */
 export function Manifesto() {
   const { title, principles } = manifesto;

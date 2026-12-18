@@ -61,7 +61,7 @@ export default function CvPage() {
         <main className="px-[11mm] py-[12mm]">
           <h1 className="font-display text-[24pt] leading-none font-semibold tracking-tight">{profile.fullName}</h1>
           <p className="mt-2 font-display text-[12pt] font-medium text-copper-fg">
-            {profile.title} — {profile.titleEn}
+            {profile.title} - {profile.titleEn}
           </p>
           <p className="mt-4 text-fg/85">{profile.intro}</p>
 
