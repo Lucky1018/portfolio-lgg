@@ -494,7 +494,7 @@ function Pos() {
 // ---------- Site web : énergie ----------
 function Energy() {
   return (
-    <Browser title="hertysenergies.com">
+    <Browser title="Hertys Energies">
       <rect x="52" y="66" width="70" height="5" rx="2.5" fill={C.fg} opacity="0.75" />
       {[0, 1, 2, 3].map((i) => (
         <rect key={i} x={236 + i * 30} y="66" width="22" height="3" rx="1.5" fill={C.line} />

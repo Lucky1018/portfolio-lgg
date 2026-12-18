@@ -179,7 +179,7 @@ export const experiences = [
     current: false,
     summary: "Réalisation de sites web et de supports de communication.",
     tasks: [
-      "Réalisation du site hertysenergies.com",
+      "Réalisation du site web de Hertys Energies",
       "Création de supports visuels pour la communication clients et interne",
       "Formation des clients sur la suite Office",
     ],
@@ -333,7 +333,6 @@ export const projects: Project[] = [
     period: "2020",
     summary: "Site web de l'entreprise Hertys Energies.",
     role: "Réalisation du site",
-    url: "https://hertysenergies.com",
     figure: "energy",
   },
   {
