@@ -1,10 +1,15 @@
-import { education, interests, profile, volunteering } from "@/data/cv";
+import { getContent } from "@/data/content";
+import type { Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { Section } from "./Section";
 
 /** Formation : volontairement concise, avec l'engagement associatif et les langues. */
-export function Education() {
+export function Education({ lang }: { lang: Locale }) {
+  const { education, interests, profile, volunteering, sections } = getContent(lang);
+  const ui = getUi(lang).education;
+  const { id, label } = sections.find((s) => s.key === "education")!;
   return (
-    <Section id="formation" label="Formation" title="Parcours académique" compact>
+    <Section id={id} label={label} title={ui.title} compact>
       <ol className="border-t border-rule">
         {education.map((e) => (
           <li key={e.title} data-reveal className="grid grid-cols-[4rem_1fr] gap-x-6 border-b border-rule py-5 sm:grid-cols-12">
@@ -23,7 +28,7 @@ export function Education() {
 
       <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
         <div>
-          <h3 className="font-display text-lg font-semibold tracking-tight">Engagement associatif</h3>
+          <h3 className="font-display text-lg font-semibold tracking-tight">{ui.volunteering}</h3>
           <ul className="mt-4 space-y-3 text-[0.95rem]">
             {volunteering.map((v) => (
               <li key={v.role}>
@@ -35,7 +40,7 @@ export function Education() {
           <p className="mt-3 text-sm text-muted">{volunteering[0].org}</p>
         </div>
         <div>
-          <h3 className="font-display text-lg font-semibold tracking-tight">Langues</h3>
+          <h3 className="font-display text-lg font-semibold tracking-tight">{ui.languages}</h3>
           <ul className="mt-4 space-y-2 text-[0.95rem]">
             {profile.languages.map((l) => (
               <li key={l}>{l}</li>
@@ -43,7 +48,7 @@ export function Education() {
           </ul>
         </div>
         <div>
-          <h3 className="font-display text-lg font-semibold tracking-tight">Centres d&apos;intérêt</h3>
+          <h3 className="font-display text-lg font-semibold tracking-tight">{ui.interests}</h3>
           <ul className="mt-4 space-y-2 text-[0.95rem]">
             {interests.map((i) => (
               <li key={i}>{i}</li>

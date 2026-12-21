@@ -4,15 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 import { jumpTo } from "@/lib/scroll";
-import { projectBySlug, sections } from "@/data/cv";
+import { getContent, projectBySlug } from "@/data/content";
+import { localeOf, projectSlugOf } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { Mark } from "./Header";
 
 /** Nom de la page de destination, affiché sur le rideau. */
 function destinationLabel(url: URL) {
-  const slug = url.pathname.match(/^\/projets\/([^/]+)/)?.[1];
-  if (slug) return projectBySlug(slug)?.title ?? "Projet";
+  const lang = localeOf(url.pathname);
+  const c = getContent(lang);
+  const ui = getUi(lang);
+  const slug = projectSlugOf(url.pathname);
+  if (slug) return projectBySlug(c, slug)?.title ?? ui.transition.project;
   const id = url.hash.slice(1);
-  return sections.find((s) => s.id === id)?.label ?? "Accueil";
+  return c.sections.find((s) => s.id === id)?.label ?? ui.home;
 }
 
 /**
@@ -40,6 +45,8 @@ export function PageTransitions({ children }: { children: React.ReactNode }) {
       // Même page (ancre) : laissé au défilement fluide habituel
       if (url.pathname === location.pathname) return;
       if (/\.[a-z0-9]+$/i.test(url.pathname)) return; // fichier (PDF…)
+      // Autre langue : autre mise en page racine, Next.js recharge la page entière
+      if (localeOf(url.pathname) !== localeOf(location.pathname)) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       e.preventDefault();

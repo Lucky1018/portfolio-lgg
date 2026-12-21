@@ -8,90 +8,92 @@ import { ProjectFigure } from "@/components/ProjectFigure";
 import { ArrowIcon } from "@/components/Projects";
 import { Ruler } from "@/components/Ruler";
 import { Tracker } from "@/components/Tracker";
-import { profile, projectBySlug, projects, type Project } from "@/data/cv";
+import type { Project } from "@/data/cv";
+import { getContent, projectBySlug, sectionId } from "@/data/content";
+import { ogImage } from "@/app/_shell/RootShell";
+import { alternates, paths, type Locale } from "@/i18n/config";
+import { getUi, type Ui } from "@/i18n/ui";
+import { SkipLink } from "./SkipLink";
 
-// Une page statique par projet, générée au build ; aucune autre URL n'existe.
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+/** Une page statique par projet et par langue, générée au build. */
+export function projectParams(lang: Locale) {
+  return getContent(lang).projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/projets/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const p = projectBySlug(slug);
+export function projectMetadata(lang: Locale, slug: string): Metadata {
+  const { projects } = getContent(lang);
+  const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
   const title = `${p.title} - ${p.tagline}`;
   return {
     title,
     description: p.summary,
-    alternates: { canonical: `/projets/${p.slug}` },
+    alternates: { canonical: paths.project(lang, p.slug), languages: alternates((l) => paths.project(l, p.slug)) },
     openGraph: {
       type: "article",
-      url: `/projets/${p.slug}`,
+      url: paths.project(lang, p.slug),
       title,
       description: p.summary,
-      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: `${profile.fullName}, ${profile.title}` }],
+      images: [ogImage(lang)],
     },
   };
 }
 
 /** Rubriques de l'étude de cas : seules celles qui sont renseignées s'affichent. */
-function caseSections(p: Project) {
+function caseSections(p: Project, t: Ui["project"]) {
   return [
-    { title: "Contexte métier", text: p.context },
-    { title: "Problématique", text: p.problem },
-    { title: "Objectifs", list: p.objectives },
-    { title: "Solution proposée", text: p.solution },
-    { title: "Architecture technique", text: p.architecture },
-    { title: "Responsabilités", list: p.responsibilities },
-    { title: "Résultats", list: p.results },
+    { title: t.context, text: p.context },
+    { title: t.problem, text: p.problem },
+    { title: t.objectives, list: p.objectives },
+    { title: t.solution, text: p.solution },
+    { title: t.architecture, text: p.architecture },
+    { title: t.responsibilities, list: p.responsibilities },
+    { title: t.results, list: p.results },
   ].filter((s) => s.text || s.list?.length);
 }
 
-export default async function ProjectPage({ params }: PageProps<"/projets/[slug]">) {
-  const { slug } = await params;
-  const p = projectBySlug(slug);
+export function ProjectView({ lang, slug }: { lang: Locale; slug: string }) {
+  const c = getContent(lang);
+  const ui = getUi(lang);
+  const t = ui.project;
+  const p = projectBySlug(c, slug);
   if (!p) notFound();
 
+  const { projects, profile } = c;
   const index = projects.indexOf(p);
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
-  const blocks = caseSections(p);
+  const blocks = caseSections(p, t);
+  const projectsSection = c.sections.find((s) => s.key === "projects")!;
 
   const facts = [
-    { label: "Secteur", value: p.sector },
-    { label: "Réalisé chez", value: p.company },
-    { label: "Période", value: p.period },
-    { label: "Mon rôle", value: p.role },
+    { label: t.sector, value: p.sector },
+    { label: t.company, value: p.company },
+    { label: t.period, value: p.period },
+    { label: t.role, value: p.role },
   ];
 
   return (
     <>
-      <a
-        href="#contenu"
-        className="sr-only z-[100] rounded-md bg-copper px-4 py-2 font-medium text-on-copper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        Aller au contenu
-      </a>
+      <SkipLink lang={lang} />
       <GlobalMotion />
-      <Header home={false} />
-      <Ruler />
+      <Header lang={lang} home={false} />
+      <Ruler lang={lang} />
       <Tracker />
 
       <main id="contenu" className="pt-28 sm:pt-36">
         <article className="wrap" aria-labelledby="projet-titre">
-          <nav aria-label="Fil d'Ariane" className="note">
+          <nav aria-label={t.breadcrumb} className="note">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="link">
-                  Accueil
+                <Link href={paths.home(lang)} className="link">
+                  {ui.home}
                 </Link>
               </li>
               <li aria-hidden>/</li>
               <li>
-                <Link href="/#projets" className="link">
-                  Projets
+                <Link href={paths.home(lang, sectionId(c, "projects"))} className="link">
+                  {projectsSection.label}
                 </Link>
               </li>
               <li aria-hidden>/</li>
@@ -105,7 +107,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
             <div className="lg:col-span-8">
               <p className="note">
                 {p.sector}
-                {p.confidential && <span className="ml-3">Projet confidentiel</span>}
+                {p.confidential && <span className="ml-3">{t.confidential}</span>}
               </p>
               <h1 id="projet-titre" data-split className="display mt-4 text-[clamp(2.8rem,7vw,6rem)]">
                 {p.title}
@@ -116,10 +118,10 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
             </div>
           </header>
 
-          <ProjectFigure figure={p.figure} wide className="mt-12 lg:mt-16" />
+          <ProjectFigure lang={lang} figure={p.figure} wide className="mt-12 lg:mt-16" />
 
           <div className="mt-14 grid gap-y-12 pb-24 lg:mt-20 lg:grid-cols-12 lg:gap-x-10 lg:pb-36">
-            <aside className="lg:col-span-4" aria-label="Fiche du projet">
+            <aside className="lg:col-span-4" aria-label={t.facts}>
               <dl className="space-y-5 border-t border-strong pt-5 lg:sticky lg:top-24">
                 {facts.map((f) => (
                   <div key={f.label}>
@@ -129,12 +131,12 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
                 ))}
                 {p.technologies && p.technologies.length > 0 && (
                   <div>
-                    <dt className="note">Technologies</dt>
+                    <dt className="note">{t.technologies}</dt>
                     <dd className="mt-2">
                       <ul className="flex flex-wrap gap-2">
-                        {p.technologies.map((t) => (
-                          <li key={t} className="rounded-[5px] border border-rule px-2.5 py-1 font-mono text-[0.8rem]">
-                            {t}
+                        {p.technologies.map((tech) => (
+                          <li key={tech} className="rounded-[5px] border border-rule px-2.5 py-1 font-mono text-[0.8rem]">
+                            {tech}
                           </li>
                         ))}
                       </ul>
@@ -143,12 +145,12 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
                 )}
                 {p.url && (
                   <div>
-                    <dt className="note">Site</dt>
+                    <dt className="note">{t.site}</dt>
                     <dd className="mt-1">
                       <a href={p.url} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1.5">
                         {p.url.replace(/^https?:\/\//, "")}
                         <ArrowIcon />
-                        <span className="sr-only">(nouvel onglet)</span>
+                        <span className="sr-only">{ui.newTab}</span>
                       </a>
                     </dd>
                   </div>
@@ -180,24 +182,26 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
 
               {p.confidential && (
                 <p className="prose-measure mt-12 rounded-lg border border-rule bg-panel p-5 text-sm text-muted" data-reveal>
-                  Projet réalisé pour un client : cette présentation ne contient ni donnée client, ni information
-                  bancaire, ni détail interne. L&apos;illustration est un schéma original, pas une capture d&apos;écran.
+                  {t.confidentialNote}
                 </p>
               )}
             </div>
           </div>
         </article>
 
-        <nav aria-label="Autres projets" className="border-t border-rule">
+        <nav aria-label={t.others} className="border-t border-rule">
           <div className="wrap grid sm:grid-cols-2">
-            <Link href={`/projets/${prev.slug}`} className="group py-10 sm:border-r sm:border-rule sm:pr-10">
-              <span className="note">Projet précédent</span>
+            <Link href={paths.project(lang, prev.slug)} className="group py-10 sm:border-r sm:border-rule sm:pr-10">
+              <span className="note">{t.previous}</span>
               <span className="mt-2 block font-display text-2xl font-semibold tracking-tight group-hover:text-copper-fg">
                 {prev.title}
               </span>
             </Link>
-            <Link href={`/projets/${next.slug}`} className="group border-t border-rule py-10 sm:border-t-0 sm:pl-10 sm:text-right">
-              <span className="note">Projet suivant</span>
+            <Link
+              href={paths.project(lang, next.slug)}
+              className="group border-t border-rule py-10 sm:border-t-0 sm:pl-10 sm:text-right"
+            >
+              <span className="note">{t.next}</span>
               <span className="mt-2 block font-display text-2xl font-semibold tracking-tight group-hover:text-copper-fg">
                 {next.title}
               </span>
@@ -207,10 +211,10 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
 
         <div className="wrap pb-10">
           <a href={`mailto:${profile.email}`} className="btn btn-primary">
-            Discuter d&apos;un projet similaire
+            {t.discuss}
           </a>
         </div>
-        <Footer />
+        <Footer lang={lang} />
       </main>
     </>
   );

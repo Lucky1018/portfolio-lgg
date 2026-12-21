@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { profile, publicSocials } from "@/data/cv";
+import { getContent, publicSocials } from "@/data/content";
+import type { Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { scrollToTarget } from "@/lib/scroll";
 import { DownloadIcon } from "./Hero";
 import { Mark } from "./Header";
@@ -10,7 +12,13 @@ import { Mark } from "./Header";
  * Contact : pas de formulaire (aucun service d'envoi n'est configuré) ;
  * l'e-mail, la copie de l'adresse avec confirmation, et le CV.
  */
-export function Contact() {
+export function Contact({ lang }: { lang: Locale }) {
+  const c = getContent(lang);
+  const { profile } = c;
+  const ui = getUi(lang);
+  const t = ui.contact;
+  const { id, label } = c.sections.find((s) => s.key === "contact")!;
+  const socials = publicSocials(c);
   const [copied, setCopied] = useState<"ok" | "error" | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -26,39 +34,39 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-titre" className="scroll-mt-16 border-t border-rule pt-24 lg:pt-36">
+    <section id={id} aria-labelledby={`${id}-titre`} className="scroll-mt-16 border-t border-rule pt-24 lg:pt-36">
       <div className="wrap">
         <div className="grid gap-y-6 lg:grid-cols-12 lg:gap-x-10">
           <p className="note pt-3 lg:col-span-3" data-reveal>
-            Contact
+            {label}
           </p>
           <div className="lg:col-span-9">
-            <h2 id="contact-titre" data-split className="display text-[clamp(2.3rem,5.4vw,4.6rem)]">
-              Vous avez un projet, un système à concevoir ou un défi technique à relever ? Échangeons.
+            <h2 id={`${id}-titre`} data-split className="display text-[clamp(2.3rem,5.4vw,4.6rem)]">
+              {t.title}
             </h2>
 
             <div className="mt-12 flex flex-wrap items-center gap-3" data-reveal>
               <a href={`mailto:${profile.email}`} className="btn btn-primary">
-                Écrire un e-mail
+                {t.email}
               </a>
               <button type="button" onClick={copy} className="btn btn-ghost">
-                {copied === "ok" ? "Adresse copiée" : "Copier l'adresse"}
+                {copied === "ok" ? t.copied : t.copy}
               </button>
               {profile.cvUrl && (
                 <a href={profile.cvUrl} download className="btn btn-ghost">
                   <DownloadIcon />
-                  Télécharger mon CV
+                  {ui.downloadCv}
                 </a>
               )}
             </div>
             <p role="status" className="mt-3 min-h-6 text-sm text-muted">
-              {copied === "ok" && `${profile.email} est dans votre presse-papiers.`}
-              {copied === "error" && `Copie impossible ici : sélectionnez l'adresse ${profile.email}.`}
+              {copied === "ok" && t.copiedStatus(profile.email)}
+              {copied === "error" && t.copyError(profile.email)}
             </p>
 
             <dl className="mt-10 grid gap-8 border-t border-rule pt-8 sm:grid-cols-3" data-reveal>
               <div>
-                <dt className="note">E-mail</dt>
+                <dt className="note">{t.emailLabel}</dt>
                 <dd className="mt-1">
                   <a href={`mailto:${profile.email}`} className="link break-all">
                     {profile.email}
@@ -66,17 +74,17 @@ export function Contact() {
                 </dd>
               </div>
               <div>
-                <dt className="note">Localisation</dt>
+                <dt className="note">{t.location}</dt>
                 <dd className="mt-1">{profile.city}</dd>
               </div>
-              {publicSocials().length > 0 && (
+              {socials.length > 0 && (
                 <div>
-                  <dt className="note">Réseaux</dt>
+                  <dt className="note">{t.networks}</dt>
                   <dd className="mt-1 flex flex-wrap gap-x-4">
-                    {publicSocials().map((s) => (
+                    {socials.map((s) => (
                       <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="link">
                         {s.label}
-                        <span className="sr-only"> (nouvel onglet)</span>
+                        <span className="sr-only"> {ui.newTab}</span>
                       </a>
                     ))}
                   </dd>
@@ -86,12 +94,14 @@ export function Contact() {
           </div>
         </div>
       </div>
-      <Footer />
+      <Footer lang={lang} />
     </section>
   );
 }
 
-export function Footer() {
+export function Footer({ lang }: { lang: Locale }) {
+  const { profile } = getContent(lang);
+  const t = getUi(lang).footer;
   return (
     <footer className="mt-24 border-t border-rule pb-24 lg:pb-0">
       <div className="wrap flex flex-col gap-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
@@ -101,14 +111,14 @@ export function Footer() {
         </p>
         <div className="flex items-center gap-6">
           <span className="hidden lg:inline">
-            Raccourcis clavier : <kbd className="font-mono text-fg">?</kbd>
+            {t.shortcuts} <kbd className="font-mono text-fg">?</kbd>
           </span>
           <button
             type="button"
             onClick={() => scrollToTarget("top")}
             className="inline-flex min-h-11 items-center hover:text-fg"
           >
-            Haut de page
+            {t.top}
           </button>
         </div>
       </div>

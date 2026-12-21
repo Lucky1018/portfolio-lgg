@@ -10,31 +10,28 @@ import { Profile } from "@/components/Profile";
 import { Projects } from "@/components/Projects";
 import { Ruler } from "@/components/Ruler";
 import { Tracker } from "@/components/Tracker";
+import type { Locale } from "@/i18n/config";
 import { personJsonLd } from "@/lib/seo";
+import { SkipLink } from "./SkipLink";
 
-export default function Home() {
+export function HomeView({ lang }: { lang: Locale }) {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd() }} />
-      <a
-        href="#contenu"
-        className="sr-only z-[100] rounded-md bg-copper px-4 py-2 font-medium text-on-copper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        Aller au contenu
-      </a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd(lang) }} />
+      <SkipLink lang={lang} />
       <GlobalMotion />
-      <Header />
-      <Ruler />
+      <Header lang={lang} />
+      <Ruler lang={lang} />
       <Tracker />
       <main id="contenu">
-        <Hero />
-        <Manifesto />
-        <Profile />
-        <Expertise />
-        <Experience />
-        <Projects />
-        <Education />
-        <Contact />
+        <Hero lang={lang} />
+        <Manifesto lang={lang} />
+        <Profile lang={lang} />
+        <Expertise lang={lang} />
+        <Experience lang={lang} />
+        <Projects lang={lang} />
+        <Education lang={lang} />
+        <Contact lang={lang} />
       </main>
     </>
   );

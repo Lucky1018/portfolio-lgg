@@ -1,4 +1,6 @@
 import type { Zone } from "@/data/cv";
+import type { Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 
 // ============================================================
 //  Schéma d'architecture hexagonale (Ports & Adapters).
@@ -97,11 +99,13 @@ function geometry(variant: Variant): Geo {
 }
 
 export function SystemDiagram({
+  lang,
   variant,
   focus,
   title,
   className,
 }: {
+  lang: Locale;
   variant: Variant;
   /** Zones mises en évidence ; null = tout le schéma. */
   focus?: Zone[] | null;
@@ -109,7 +113,16 @@ export function SystemDiagram({
   title?: string;
   className?: string;
 }) {
+  const t = getUi(lang).diagram;
   const g = geometry(variant);
+  const label = (a: Adapter) => {
+    const tr = t.adapters[a.zone];
+    return {
+      title: tr?.title ?? a.title,
+      short: tr?.short ?? tr?.title ?? a.short ?? a.title,
+      sub: a.zone === "notify" ? t.notifySub : (tr?.sub ?? a.sub),
+    };
+  };
   const text = variant !== "hero";
   const hero = variant === "hero";
   const on = (z: Zone) => (focus ? focus.includes(z) : true);
@@ -130,11 +143,7 @@ export function SystemDiagram({
       {title && (
         <>
           <title id={titleId}>{title}</title>
-          <desc id={descId}>
-            Le domaine métier est au centre, entouré de ports. Les adaptateurs entrants (interface web, API REST,
-            identité) appellent le domaine ; le domaine s&apos;appuie sur des adaptateurs sortants (base de données,
-            notifications, systèmes externes).
-          </desc>
+          <desc id={descId}>{t.desc}</desc>
         </>
       )}
 
@@ -155,7 +164,7 @@ export function SystemDiagram({
         />
         {text && variant === "wide" && (
           <text data-sd-fade x={g.w - 16} y={g.h - 16} textAnchor="end" className="sd-sub font-mono text-[11px]">
-            livraison : Scrum, CI/CD, documentation
+            {t.delivery}
           </text>
         )}
       </g>
@@ -164,9 +173,9 @@ export function SystemDiagram({
       {/* Libellés de colonnes */}
       {text && variant === "wide" && (
         <g data-sd-fade className="sd-sub font-mono text-[11px]">
-          <text x="38" y="40">adaptateurs entrants</text>
+          <text x="38" y="40">{t.inbound}</text>
           <text x={g.w - 38} y="40" textAnchor="end">
-            adaptateurs sortants
+            {t.outbound}
           </text>
         </g>
       )}
@@ -211,7 +220,7 @@ export function SystemDiagram({
         {text && variant === "wide" && (
           <g data-sd-fade className="sd-sub font-mono text-[11px]">
             <text x={g.cx} y={r2(g.cy + g.ring * 0.866 + 22)} textAnchor="middle">
-              ports : interfaces du domaine
+              {t.ports}
             </text>
           </g>
         )}
@@ -227,10 +236,10 @@ export function SystemDiagram({
               y={g.cy - 4}
               className={`sd-text font-display font-semibold ${variant === "tall" ? "text-[15px]" : "text-[20px]"}`}
             >
-              Domaine métier
+              {t.core}
             </text>
             <text x={g.cx} y={g.cy + 18} className="sd-sub font-mono text-[11px]">
-              {variant === "tall" ? "cas d'usage" : "règles et cas d'usage"}
+              {variant === "tall" ? t.useCasesShort : t.useCases}
             </text>
           </g>
         )}
@@ -240,16 +249,16 @@ export function SystemDiagram({
       {hero && (
         <g data-sd-fade className="sd-sub font-mono text-[11px]">
           <text x={g.cx} y={g.cy + 4} textAnchor="middle" className="sd-text">
-            domaine
+            {t.coreShort}
           </text>
           <text x={g.cx + g.ring + 8} y={g.cy + 4}>
-            ports
+            {t.portsShort}
           </text>
           <text x={g.cx} y="12" textAnchor="middle">
-            adaptateurs entrants
+            {t.inbound}
           </text>
           <text x={g.cx} y={g.h - 2} textAnchor="middle">
-            adaptateurs sortants
+            {t.outbound}
           </text>
         </g>
       )}
@@ -305,16 +314,16 @@ export function SystemDiagram({
                   textAnchor="middle"
                   className={`sd-text font-display font-semibold ${variant === "tall" ? "text-[13px]" : "text-[15px]"}`}
                 >
-                  {variant === "tall" ? (n.a.short ?? n.a.title) : n.a.title}
+                  {variant === "tall" ? label(n.a).short : label(n.a).title}
                 </text>
                 {variant === "wide" && (
                   <text x={n.x} y={n.y + 16} textAnchor="middle" className="sd-sub font-mono text-[10.5px]">
-                    {n.a.sub}
+                    {label(n.a).sub}
                   </text>
                 )}
                 {variant === "tall" && (
                   <text x={n.x} y={n.y + 14} textAnchor="middle" className="sd-sub font-mono text-[10px]">
-                    {n.a.inbound ? "entrant" : "sortant"}
+                    {n.a.inbound ? t.inboundShort : t.outboundShort}
                   </text>
                 )}
               </>

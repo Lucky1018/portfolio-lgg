@@ -1,5 +1,7 @@
 // ============================================================
-//  Contenu du portfolio - modifie ce fichier pour mettre à jour le site.
+//  Contenu du portfolio en français - modifie ce fichier pour mettre à jour le site.
+//  La version anglaise (src/data/cv.en.ts) reprend les mêmes faits : pense à
+//  y reporter tes changements de texte.
 //  Aucune connaissance de React n'est nécessaire ici.
 //  Règle : uniquement des informations réelles. Un champ laissé vide
 //  (ou absent) n'est simplement pas affiché.
@@ -16,7 +18,9 @@ export const profile = {
   lastName: "GUIGUEMDE",
   fullName: "Luc Goulwindin GUIGUEMDE",
   title: "Architecte de solutions logicielles",
-  titleEn: "Software Solution Architect",
+  /** Titre dans l'autre langue, affiché en second (vide = masqué). */
+  titleAlt: "Software Solution Architect",
+  titleAltLang: "en",
   headline: "Je conçois des systèmes robustes, évolutifs et pensés autour des enjeux métiers.",
   intro:
     "Plus de cinq ans d'expérience en développement logiciel, architecture applicative, conception de solutions métiers et pilotage de projets IT. Je pars du besoin métier, je conçois l'architecture adaptée, je pilote sa réalisation et j'accompagne sa mise en production.",
@@ -149,7 +153,19 @@ export const expertise: { id: string; title: string; summary: string; items: str
   },
 ];
 
-export const experiences = [
+export type ExperienceItem = {
+  role: string;
+  company: string;
+  place: string;
+  period: string;
+  start: string;
+  current: boolean;
+  summary: string;
+  tasks: string[];
+  projects: string[];
+};
+
+export const experiences: ExperienceItem[] = [
   {
     role: "Architecte Solution - Chef de projet",
     company: "IT CENTREX",
@@ -365,15 +381,16 @@ export const volunteering = [
 export const interests = ["Lecture", "Musique", "Cinéma"];
 
 /** Sections de la page d'accueil, dans l'ordre (navigation, raccourcis, numérotation). */
-export const sections = [
-  { id: "manifeste", label: "Manifeste", nav: false },
-  { id: "profil", label: "Profil", nav: true },
-  { id: "expertise", label: "Expertise", nav: true },
-  { id: "experience", label: "Expérience", nav: true },
-  { id: "projets", label: "Projets", nav: true },
-  { id: "formation", label: "Formation", nav: false },
-  { id: "contact", label: "Contact", nav: true },
-] as const;
+export type SectionKey = "manifesto" | "profile" | "expertise" | "experience" | "projects" | "education" | "contact";
+export type PageSection = { key: SectionKey; id: string; label: string; nav: boolean };
 
-export const publicSocials = () => profile.socials.filter((s) => s.url);
-export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
+/** `id` = ancre dans l'adresse (/#projets) ; `key` = identifiant commun aux deux langues. */
+export const sections: PageSection[] = [
+  { key: "manifesto", id: "manifeste", label: "Manifeste", nav: false },
+  { key: "profile", id: "profil", label: "Profil", nav: true },
+  { key: "expertise", id: "expertise", label: "Expertise", nav: true },
+  { key: "experience", id: "experience", label: "Expérience", nav: true },
+  { key: "projects", id: "projets", label: "Projets", nav: true },
+  { key: "education", id: "formation", label: "Formation", nav: false },
+  { key: "contact", id: "contact", label: "Contact", nav: true },
+];

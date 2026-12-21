@@ -36,8 +36,11 @@ export function scrollToTarget(target: string) {
   const el = target === "top" ? null : document.querySelector<HTMLElement>(target);
   if (target !== "top" && !el) {
     // Raccourci clavier depuis une page projet : navigation complète vers l'accueil
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    if (target.startsWith("#")) window.location.href = `/${target}`;
+    if (target.startsWith("#")) {
+      const home = window.location.pathname === "/en" || window.location.pathname.startsWith("/en/") ? "/en" : "/";
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.href = `${home}${target}`;
+    }
     return;
   }
 

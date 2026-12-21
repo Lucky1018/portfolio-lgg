@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
-import { profile } from "@/data/cv";
+import { getContent, sectionId } from "@/data/content";
+import type { Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { HeroBackdrop } from "./HeroBackdrop";
 
 /** Icône de téléchargement (bouton CV). */
@@ -18,7 +20,10 @@ const step = (i: number) => ({ "--i": i }) as CSSProperties;
  * JavaScript) ; les éléments secondaires entrent en CSS, sur un fond de
  * services reliés qui s'anime doucement.
  */
-export function Hero() {
+export function Hero({ lang }: { lang: Locale }) {
+  const c = getContent(lang);
+  const { profile } = c;
+  const ui = getUi(lang);
   return (
     <section
       id="top"
@@ -32,8 +37,16 @@ export function Hero() {
             {profile.fullName}
           </p>
           <p data-hero-fade style={step(2)} className="mt-1 text-muted">
-            {profile.title} <span className="text-strong" aria-hidden>/</span>{" "}
-            <span lang="en">{profile.titleEn}</span>
+            {profile.title}
+            {profile.titleAlt && (
+              <>
+                {" "}
+                <span className="text-strong" aria-hidden>
+                  /
+                </span>{" "}
+                <span lang={profile.titleAltLang || undefined}>{profile.titleAlt}</span>
+              </>
+            )}
           </p>
 
           <h1 id="hero-titre" className="display mt-10 text-[clamp(2.5rem,6vw,5.4rem)]">
@@ -49,17 +62,17 @@ export function Hero() {
           </p>
 
           <div data-hero-fade style={step(4)} className="mt-10 flex flex-wrap items-center gap-3">
-            <a href="#projets" className="btn btn-primary">
-              Découvrir mes réalisations
+            <a href={`#${sectionId(c, "projects")}`} className="btn btn-primary">
+              {ui.hero.seeWork}
             </a>
             {profile.cvUrl && (
               <a href={profile.cvUrl} download className="btn btn-ghost bg-canvas/70">
                 <DownloadIcon />
-                Télécharger mon CV
+                {ui.downloadCv}
               </a>
             )}
-            <a href="#contact" className="btn px-3 text-fg/85 hover:text-copper-fg">
-              Me contacter
+            <a href={`#${sectionId(c, "contact")}`} className="btn px-3 text-fg/85 hover:text-copper-fg">
+              {ui.hero.contactMe}
             </a>
           </div>
 

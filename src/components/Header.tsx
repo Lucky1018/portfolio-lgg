@@ -1,11 +1,31 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { profile, sections } from "@/data/cv";
+import { getContent } from "@/data/content";
+import { paths, translatePath, type Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { Shortcuts, ThemeToggle } from "./Shortcuts";
 
-const NAV = sections.filter((s) => s.nav);
+/** Lien vers la même page dans l'autre langue (rechargement complet : autre mise en page racine). */
+function LanguageSwitch({ lang, className = "" }: { lang: Locale; className?: string }) {
+  const pathname = usePathname();
+  const t = getUi(lang).header;
+  const to = t.switchLang as Locale;
+  return (
+    <a
+      href={translatePath(pathname, to)}
+      hrefLang={to}
+      lang={to}
+      title={t.switchLabel}
+      className={`inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2.5 font-mono text-sm text-fg/80 transition-colors hover:bg-panel hover:text-fg ${className}`}
+    >
+      <span aria-hidden>{t.switchShort}</span>
+      <span className="sr-only">{t.switchLabel}</span>
+    </a>
+  );
+}
 
 /** Petit hexagone : la marque du site, reprise du schéma d'architecture. */
 export function Mark({ className = "size-6" }: { className?: string }) {
@@ -22,11 +42,15 @@ export function Mark({ className = "size-6" }: { className?: string }) {
  * Sur mobile, le menu s'ouvre depuis un bouton en bas de l'écran (zone du pouce).
  * `home` : sur la page d'accueil les liens sont des ancres ; ailleurs ils y ramènent.
  */
-export function Header({ home = true }: { home?: boolean }) {
+export function Header({ lang, home = true }: { lang: Locale; home?: boolean }) {
+  const { profile, sections } = getContent(lang);
+  const ui = getUi(lang);
+  const NAV = sections.filter((s) => s.nav);
   const ref = useRef<HTMLElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState<string | null>(null);
-  const href = (id: string) => (home ? `#${id}` : `/#${id}`);
+  const href = (id: string) => (home ? `#${id}` : paths.home(lang, id));
+  const homeHref = home ? "#top" : paths.home(lang);
 
   // Masque l'en-tête en descendant, le réaffiche en remontant
   useGSAP(() => {
@@ -58,7 +82,7 @@ export function Header({ home = true }: { home?: boolean }) {
       io.disconnect();
       window.removeEventListener("scroll", top);
     };
-  }, [home]);
+  }, [home, sections]);
 
   const close = () => sheet.current?.close();
 
@@ -70,7 +94,7 @@ export function Header({ home = true }: { home?: boolean }) {
       >
         <div className="wrap flex h-16 items-center gap-6">
           <a
-            href={home ? "#top" : "/"}
+            href={homeHref}
             className="flex items-center gap-2.5 font-display text-[1.05rem] font-semibold tracking-tight"
           >
             <Mark />
@@ -79,7 +103,7 @@ export function Header({ home = true }: { home?: boolean }) {
             </span>
           </a>
 
-          <nav aria-label="Navigation principale" className="ml-auto hidden lg:block">
+          <nav aria-label={ui.header.mainNav} className="ml-auto hidden lg:block">
             <ul className="flex items-center gap-1">
               {NAV.map((item) => {
                 const current = active === item.id;
@@ -107,8 +131,9 @@ export function Header({ home = true }: { home?: boolean }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-1 lg:ml-2">
-            <Shortcuts />
-            <ThemeToggle />
+            <LanguageSwitch lang={lang} />
+            <Shortcuts lang={lang} />
+            <ThemeToggle lang={lang} />
           </div>
         </div>
       </header>
@@ -124,21 +149,21 @@ export function Header({ home = true }: { home?: boolean }) {
         <svg aria-hidden viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M3 6h14M3 10h14M3 14h9" strokeLinecap="round" />
         </svg>
-        Menu
+        {ui.header.menu}
       </button>
 
       <dialog
         ref={sheet}
-        aria-label="Menu"
+        aria-label={ui.header.menu}
         onClick={(e) => e.target === e.currentTarget && close()}
         className="mx-0 mt-auto mb-0 w-full max-w-none rounded-t-xl border-t border-rule bg-panel p-0 text-fg backdrop:bg-transparent lg:hidden"
       >
-        <nav aria-label="Navigation mobile" className="px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+        <nav aria-label={ui.header.mobileNav} className="px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
           <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-strong" aria-hidden />
           <ul>
             <li>
-              <a href={home ? "#top" : "/"} onClick={close} className="flex h-14 items-center border-b border-rule font-display text-xl">
-                Accueil
+              <a href={homeHref} onClick={close} className="flex h-14 items-center border-b border-rule font-display text-xl">
+                {ui.home}
               </a>
             </li>
             {NAV.map((item) => (
@@ -157,11 +182,11 @@ export function Header({ home = true }: { home?: boolean }) {
           <div className="mt-4 flex gap-3">
             {profile.cvUrl && (
               <a href={profile.cvUrl} download className="btn btn-ghost flex-1">
-                Télécharger mon CV
+                {ui.downloadCv}
               </a>
             )}
             <button type="button" onClick={close} className="btn btn-primary flex-1">
-              Fermer
+              {ui.close}
             </button>
           </div>
         </nav>

@@ -1,8 +1,13 @@
-// Source de src/app/opengraph-image.png. Pour régénérer l'image : replacer ce fichier
-// dans src/app/, lancer npm run build, copier out/opengraph-image vers
-// src/app/opengraph-image.png, puis remettre ce fichier dans scripts/.
+// Source des images d'aperçu public/og-fr.png et public/og-en.png. Pour régénérer une image :
+// copier ce fichier dans src/app/(fr)/ (ou src/app/(en)/en/), régler LANG, lancer npm run dev,
+// ouvrir l'adresse de l'image indiquée par la balise og:image de la page, l'enregistrer dans
+// public/og-<langue>.png, puis supprimer la copie.
 import { ImageResponse } from "next/og";
-import { profile } from "@/data/cv";
+import { getContent } from "@/data/content";
+
+const LANG = "fr" as "fr" | "en";
+const { profile } = getContent(LANG);
+const STACK = LANG === "fr" ? "Java · Spring Boot · Architecture hexagonale" : "Java · Spring Boot · Hexagonal architecture";
 
 // Image d'aperçu pour LinkedIn, WhatsApp, X… (générée au build).
 export const dynamic = "force-static";
@@ -43,7 +48,7 @@ export default function OpengraphImage() {
             </div>
           </div>
           <div style={{ fontSize: 32, lineHeight: 1.3, color: "#f5f4f0" }}>{profile.headline}</div>
-          <div style={{ display: "flex", fontSize: 24, color: "#d9824b" }}>Java · Spring Boot · Architecture hexagonale</div>
+          <div style={{ display: "flex", fontSize: 24, color: "#d9824b" }}>{STACK}</div>
         </div>
       </div>
     ),

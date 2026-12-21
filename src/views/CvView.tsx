@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { education, experiences, expertise, interests, profile, site, volunteering } from "@/data/cv";
+import { getContent } from "@/data/content";
+import type { Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 
-// Version imprimable du CV, générée depuis src/data/cv.ts.
-// Le PDF public/cv.pdf est produit à partir de cette page : `npm run cv`.
-export const metadata: Metadata = {
+// Version imprimable du CV, générée depuis src/data/cv.ts (et cv.en.ts en anglais).
+// Les PDF public/cv.pdf et public/cv-en.pdf sont produits à partir de ces pages : `npm run cv`.
+export const cvMetadata: Metadata = {
   title: "CV",
   robots: { index: false, follow: false },
 };
 
-export default function CvPage() {
+export function CvView({ lang }: { lang: Locale }) {
+  const { education, experiences, expertise, interests, profile, site, volunteering } = getContent(lang);
+  const t = getUi(lang).cv;
   return (
     <div data-theme="light" className="cv mx-auto min-h-screen max-w-[210mm] bg-white text-[10pt] leading-[1.45] text-fg">
       <style>{`html,body{background:#fff}.cv{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:0}`}</style>
@@ -19,14 +23,14 @@ export default function CvPage() {
             <polygon points="16,10 21.2,13 21.2,19 16,22 10.8,19 10.8,13" fill="#d9824b" />
           </svg>
 
-          <h2 className="mt-6 font-display text-[11pt] font-semibold">Contact</h2>
+          <h2 className="mt-6 font-display text-[11pt] font-semibold">{t.contact}</h2>
           <ul className="mt-2 space-y-1">
             <li>{profile.email}</li>
             <li>{profile.city}</li>
             <li>{site.url.replace("https://", "")}</li>
           </ul>
 
-          <h2 className="mt-5 font-display text-[11pt] font-semibold">Expertise</h2>
+          <h2 className="mt-5 font-display text-[11pt] font-semibold">{t.expertise}</h2>
           <ul className="mt-2 space-y-1.5">
             {expertise.map((d) => (
               <li key={d.id}>
@@ -36,17 +40,17 @@ export default function CvPage() {
             ))}
           </ul>
 
-          <h2 className="mt-5 font-display text-[11pt] font-semibold">Langues</h2>
+          <h2 className="mt-5 font-display text-[11pt] font-semibold">{t.languages}</h2>
           <ul className="mt-2 space-y-1">
             {profile.languages.map((l) => (
               <li key={l}>{l}</li>
             ))}
           </ul>
 
-          <h2 className="mt-5 font-display text-[11pt] font-semibold">Centres d&apos;intérêt</h2>
+          <h2 className="mt-5 font-display text-[11pt] font-semibold">{t.interests}</h2>
           <p className="mt-2">{interests.join(", ")}</p>
 
-          <h2 className="mt-5 font-display text-[11pt] font-semibold">Bénévolat</h2>
+          <h2 className="mt-5 font-display text-[11pt] font-semibold">{t.volunteering}</h2>
           <ul className="mt-2 space-y-2">
             {volunteering.map((v) => (
               <li key={v.role}>
@@ -61,11 +65,12 @@ export default function CvPage() {
         <main className="px-[11mm] py-[12mm]">
           <h1 className="font-display text-[24pt] leading-none font-semibold tracking-tight">{profile.fullName}</h1>
           <p className="mt-2 font-display text-[12pt] font-medium text-copper-fg">
-            {profile.title} - {profile.titleEn}
+            {profile.title}
+            {profile.titleAlt && ` - ${profile.titleAlt}`}
           </p>
           <p className="mt-4 text-fg/85">{profile.intro}</p>
 
-          <h2 className="mt-7 border-b border-strong pb-1 font-display text-[12pt] font-semibold">Expériences professionnelles</h2>
+          <h2 className="mt-7 border-b border-strong pb-1 font-display text-[12pt] font-semibold">{t.experience}</h2>
           {experiences.map((xp) => (
             <section key={xp.company} className="mt-4 break-inside-avoid">
               <div className="flex items-baseline justify-between gap-4">
@@ -86,7 +91,7 @@ export default function CvPage() {
             </section>
           ))}
 
-          <h2 className="mt-7 border-b border-strong pb-1 font-display text-[12pt] font-semibold">Formation</h2>
+          <h2 className="mt-7 border-b border-strong pb-1 font-display text-[12pt] font-semibold">{t.education}</h2>
           <ul className="mt-3 space-y-2.5">
             {education.map((e) => (
               <li key={e.title} className="flex items-baseline justify-between gap-4">

@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   // l'export statique (cf. node_modules/next/dist/docs/app/guides/static-exports.md).
   cacheComponents: false,
   partialPrefetching: false,
+  // Une mise en page racine par langue : la page 404 commune est définie dans
+  // src/app/global-not-found.tsx (cf. docs/app/api-reference/file-conventions/not-found.md).
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

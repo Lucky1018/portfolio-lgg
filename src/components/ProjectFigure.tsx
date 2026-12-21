@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 import type { Project } from "@/data/cv";
+import type { Locale } from "@/i18n/config";
+import { getUi, type Ui } from "@/i18n/ui";
+
+type Fig = Ui["figure"];
 
 // ============================================================
 //  Illustrations originales des projets, dessinées comme des plans annotés.
@@ -89,7 +93,7 @@ function Browser({ children, title }: { children: ReactNode; title: string }) {
 }
 
 // ---------- Paiement : carte → téléphone → banque / commerçant ----------
-function Payment() {
+function Payment({ t }: { t: Fig }) {
   return (
     <>
       {/* Carte */}
@@ -103,7 +107,7 @@ function Payment() {
         ))}
         <rect x="38" y="134" width="40" height="3" rx="1.5" fill={C.soft} />
         <Note x={26} y={164}>
-          carte, sans contact
+          {t.card}
         </Note>
       </g>
 
@@ -114,26 +118,26 @@ function Payment() {
         <circle cx="206" cy="84" r="17" fill="none" stroke={C.copper} strokeWidth="1.5" />
         <path d="M198 84l5.5 5.5 10-11" fill="none" stroke={C.copper} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         <text x="206" y="122" textAnchor="middle" fill={C.fg} className="font-display" fontSize="13" fontWeight="600">
-          12 500 F
+          {t.amount}
         </text>
         <rect x="186" y="130" width="40" height="3" rx="1.5" fill={C.soft} />
         <rect x="178" y="146" width="56" height="3" rx="1.5" fill={C.line} />
         <rect x="178" y="154" width="40" height="3" rx="1.5" fill={C.soft} />
         <rect x="176" y="174" width="60" height="18" rx="5" fill={C.copper} />
         <text x="206" y="186" textAnchor="middle" fill="var(--on-copper)" fontSize="8" fontWeight="600">
-          Payer
+          {t.pay}
         </text>
       </Phone>
 
       {/* Vers la banque et le commerçant */}
       <Flow d="M252 92H300" arrow="M296 88l4 4-4 4" />
-      <Note x={256} y={84}>autorisation</Note>
+      <Note x={256} y={84}>{t.authorization}</Note>
       <Flow d="M252 160H300" arrow="M296 156l4 4-4 4" />
-      <Note x={256} y={152}>règlement</Note>
+      <Note x={256} y={152}>{t.settlement}</Note>
 
       <Bank x={308} y={62} />
       <Note x={338} y={130} anchor="middle">
-        banque
+        {t.bank}
       </Note>
 
       {/* Commerçant */}
@@ -145,7 +149,7 @@ function Payment() {
         <rect x="313" y="164" width="50" height="30" fill={C.canvas} stroke={C.line} strokeWidth="1.25" />
         <rect x="333" y="174" width="12" height="20" fill={C.panel} stroke={C.line} strokeWidth="1" />
         <Note x={338} y={208} anchor="middle">
-          commerçant
+          {t.merchant}
         </Note>
       </g>
       <circle cx="206" cy="84" r="23" fill="none" stroke={C.copper} strokeWidth="1" className="fig-glow" opacity="0.6" />
@@ -154,7 +158,7 @@ function Payment() {
 }
 
 // ---------- Titres du Trésor : certificat + courbe de taux ----------
-function Treasury() {
+function Treasury({ t }: { t: Fig }) {
   return (
     <>
       <g>
@@ -175,7 +179,7 @@ function Treasury() {
         <rect x="52" y="186" width="56" height="3" rx="1.5" fill={C.line} />
         <rect x="52" y="194" width="40" height="3" rx="1.5" fill={C.soft} />
         <Note x={30} y={238}>
-          obligation, coupons
+          {t.bond}
         </Note>
       </g>
 
@@ -194,13 +198,13 @@ function Treasury() {
         ].map(([x, y]) => (
           <circle key={x} cx={x} cy={y} r="3.2" fill={C.canvas} stroke={C.copper} strokeWidth="1.5" />
         ))}
-        {["3 m", "1 an", "5 ans", "10 ans"].map((t, i) => (
-          <Note key={t} x={218 + i * 50} y={218} anchor="middle">
-            {t}
+        {t.maturities.map((m, i) => (
+          <Note key={m} x={218 + i * 50} y={218} anchor="middle">
+            {m}
           </Note>
         ))}
         <Note x={214} y={36}>
-          taux
+          {t.rate}
         </Note>
         <circle cx="300" cy="104" r="8" fill="none" stroke={C.copper} strokeWidth="1" className="fig-glow" />
       </g>
@@ -209,7 +213,7 @@ function Treasury() {
 }
 
 // ---------- SMS Banking : client ↔ téléphone ↔ banque ----------
-function Sms() {
+function Sms({ t }: { t: Fig }) {
   return (
     <>
       {/* Client */}
@@ -217,7 +221,7 @@ function Sms() {
         <circle cx="62" cy="106" r="14" fill={C.panel} stroke={C.line} strokeWidth="1.3" />
         <path d="M36 152a26 26 0 0 1 52 0" fill={C.panel} stroke={C.line} strokeWidth="1.3" />
         <Note x={62} y={172} anchor="middle">
-          client
+          {t.client}
         </Note>
       </g>
 
@@ -225,17 +229,17 @@ function Sms() {
         {/* Requête */}
         <rect x="186" y="58" width="48" height="18" rx="8" fill={C.copper} />
         <text x="210" y="70" textAnchor="middle" fill="var(--on-copper)" className="font-mono" fontSize="7.5" fontWeight="600">
-          SOLDE
+          {t.balance}
         </text>
         {/* Réponse */}
         <rect x="150" y="84" width="78" height="40" rx="8" fill={C.panel} stroke={C.soft} />
         <rect x="158" y="93" width="44" height="3" rx="1.5" fill={C.line} />
         <text x="158" y="112" fill={C.fg} className="font-display" fontSize="11" fontWeight="600">
-          245 000 F
+          {t.balanceAmount}
         </text>
         <rect x="194" y="132" width="40" height="18" rx="8" fill={C.copper} />
         <text x="214" y="144" textAnchor="middle" fill="var(--on-copper)" className="font-mono" fontSize="7.5" fontWeight="600">
-          HIST
+          {t.history}
         </text>
         <rect x="150" y="158" width="70" height="46" rx="8" fill={C.panel} stroke={C.soft} />
         <Lines x={158} y={167} widths={[50, 40, 54, 34]} gap={8} />
@@ -246,9 +250,9 @@ function Sms() {
       {/* Réseau vers la banque */}
       <path d="M252 100a12 12 0 0 1 0 16M258 94a20 20 0 0 1 0 28" fill="none" stroke={C.muted} strokeWidth="1.2" strokeLinecap="round" />
       <Flow d="M268 108H300" arrow="M296 104l4 4-4 4" />
-      <Note x={270} y={98}>requête</Note>
+      <Note x={270} y={98}>{t.request}</Note>
       <Flow d="M300 150H268" arrow="M272 146l-4 4 4 4" />
-      <Note x={270} y={166}>réponse</Note>
+      <Note x={270} y={166}>{t.response}</Note>
       <Bank x={312} y={98} s={0.9} />
       <Note x={339} y={164} anchor="middle">
         BDT Online
@@ -258,12 +262,12 @@ function Sms() {
 }
 
 // ---------- Notation de crédit : critères + jauge + décision ----------
-function Score() {
+function Score({ t }: { t: Fig }) {
   const rows = [
-    { label: "revenus", w: 92 },
-    { label: "historique", w: 70 },
-    { label: "garanties", w: 104, on: true },
-    { label: "endettement", w: 48 },
+    { label: t.criteria[0], w: 92 },
+    { label: t.criteria[1], w: 70 },
+    { label: t.criteria[2], w: 104, on: true },
+    { label: t.criteria[3], w: 48 },
   ];
   return (
     <>
@@ -300,14 +304,14 @@ function Score() {
       </text>
       <rect x="276" y="208" width="60" height="18" rx="9" fill="none" stroke={C.copper} strokeWidth="1.2" />
       <text x="306" y="220" textAnchor="middle" fill={C.copper} className="font-mono" fontSize="7.5">
-        éligible
+        {t.eligible}
       </text>
     </>
   );
 }
 
 // ---------- Notifications : composer → répartiteur → canaux → destinataires ----------
-function Notify() {
+function Notify({ t }: { t: Fig }) {
   return (
     <>
       <g>
@@ -319,10 +323,10 @@ function Notify() {
         <rect x="76" y="146" width="40" height="12" rx="6" fill={C.canvas} stroke={C.soft} />
         <rect x="36" y="168" width="80" height="16" rx="5" fill={C.copper} />
         <text x="76" y="179" textAnchor="middle" fill="var(--on-copper)" fontSize="7.5" fontWeight="600">
-          Envoyer
+          {t.send}
         </text>
         <Note x={24} y={208}>
-          campagne
+          {t.campaign}
         </Note>
       </g>
 
@@ -332,7 +336,7 @@ function Notify() {
       <rect x="166" y="104" width="52" height="52" rx="10" fill={C.canvas} stroke={C.copper} strokeWidth="1.4" />
       <path d="M180 130h24M192 118v24M184 122l16 16M200 122l-16 16" stroke={C.copper} strokeWidth="1.1" strokeLinecap="round" />
       <Note x={192} y={172} anchor="middle">
-        file d&apos;envoi
+        {t.queue}
       </Note>
 
       {/* Canaux */}
@@ -342,14 +346,14 @@ function Notify() {
         <rect x="262" y="66" width="44" height="34" rx="4" fill={C.panel} stroke={C.line} strokeWidth="1.3" />
         <path d="M262 70l22 16 22-16" fill="none" stroke={C.line} strokeWidth="1.2" strokeLinejoin="round" />
         <Note x={284} y={114} anchor="middle">
-          e-mail
+          {t.email}
         </Note>
       </g>
       <g>
         <path d="M262 160h44v26h-30l-8 8v-8h-6z" fill={C.panel} stroke={C.line} strokeWidth="1.3" strokeLinejoin="round" />
         <Lines x={270} y={168} widths={[28, 20]} gap={7} />
         <Note x={284} y={208} anchor="middle">
-          SMS
+          {t.sms}
         </Note>
       </g>
 
@@ -366,7 +370,7 @@ function Notify() {
 }
 
 // ---------- Gestion de projet : planning + tableau ----------
-function Board() {
+function Board({ t }: { t: Fig }) {
   const bars = [
     { x: 92, w: 70 },
     { x: 140, w: 96, on: true },
@@ -380,7 +384,7 @@ function Board() {
         <g key={x}>
           <path d={`M${x} 40V122`} stroke={C.soft} strokeWidth="1" />
           <Note x={x + 4} y={38}>
-            {`S${i + 1}`}
+            {`${t.sprint}${i + 1}`}
           </Note>
         </g>
       ))}
@@ -392,14 +396,14 @@ function Board() {
       ))}
       <path d="M232 42V124" stroke={C.copper} strokeWidth="1.2" className="fig-flow" />
       <Note x={236} y={124}>
-        aujourd&apos;hui
+        {t.today}
       </Note>
 
-      {["à faire", "en cours", "terminé"].map((t, c) => (
-        <g key={t}>
+      {t.columns.map((col, c) => (
+        <g key={col}>
           <rect x={26 + c * 118} y="142" width="110" height="92" rx="6" fill={C.canvas} stroke={C.line} strokeWidth="1.2" />
           <Note x={36 + c * 118} y={156}>
-            {t}
+            {col}
           </Note>
           {Array.from({ length: c === 1 ? 2 : 3 }, (_, i) => (
             <g key={i}>
@@ -422,7 +426,7 @@ function Board() {
 }
 
 // ---------- Points de vente : boutique → caisse mobile → ticket ----------
-function Pos() {
+function Pos({ t }: { t: Fig }) {
   return (
     <>
       <g>
@@ -434,7 +438,7 @@ function Pos() {
         <rect x="44" y="116" width="22" height="18" fill={C.panel} stroke={C.soft} />
         <rect x="72" y="122" width="20" height="34" fill={C.panel} stroke={C.line} />
         <Note x={68} y={172} anchor="middle">
-          point de vente
+          {t.pointOfSale}
         </Note>
       </g>
 
@@ -451,11 +455,11 @@ function Pos() {
         <path d="M156 138H236" stroke={C.soft} />
         <rect x="156" y="146" width="30" height="3" rx="1.5" fill={C.line} />
         <text x="236" y="152" textAnchor="end" fill={C.fg} className="font-display" fontSize="11" fontWeight="600">
-          8 750 F
+          {t.total}
         </text>
         <rect x="156" y="164" width="80" height="20" rx="5" fill={C.copper} />
         <text x="196" y="177" textAnchor="middle" fill="var(--on-copper)" fontSize="8" fontWeight="600">
-          Encaisser
+          {t.checkout}
         </text>
         <rect x="156" y="192" width="80" height="16" rx="5" fill="none" stroke={C.soft} />
         <rect x="178" y="198" width="36" height="3" rx="1.5" fill={C.line} />
@@ -485,7 +489,7 @@ function Pos() {
         <rect key={i} x={302 + i * 2.4} y="164" width={i % 3 ? 1.2 : 2} height="20" fill={C.line} />
       ))}
       <Note x={328} y={228} anchor="middle">
-        ticket
+        {t.receipt}
       </Note>
     </>
   );
@@ -576,7 +580,7 @@ function Agri() {
   );
 }
 
-const FIGURES: Record<Project["figure"], () => ReactNode> = {
+const FIGURES: Record<Project["figure"], (props: { t: Fig }) => ReactNode> = {
   payment: Payment,
   treasury: Treasury,
   sms: Sms,
@@ -589,10 +593,12 @@ const FIGURES: Record<Project["figure"], () => ReactNode> = {
 };
 
 export function ProjectFigure({
+  lang,
   figure,
   className = "",
   wide = false,
 }: {
+  lang: Locale;
   figure: Project["figure"];
   className?: string;
   /** Format panoramique (page projet) */
@@ -604,7 +610,7 @@ export function ProjectFigure({
       className={`blueprint flex ${wide ? "aspect-[4/3] sm:aspect-[16/7]" : "aspect-[400/260]"} items-center justify-center overflow-hidden rounded-lg border border-rule bg-canvas ${className}`}
     >
       <svg viewBox="0 0 400 260" aria-hidden className="h-full max-h-full w-full">
-        <Figure />
+        <Figure t={getUi(lang).figure} />
       </svg>
     </div>
   );

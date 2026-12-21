@@ -1,14 +1,15 @@
-import { approach, keyFacts, profileBlocks } from "@/data/cv";
+import { getContent } from "@/data/content";
+import type { Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { Section } from "./Section";
 
 /** Profil : blocs courts, chiffres vérifiables, puis la démarche (une vraie suite d'étapes). */
-export function Profile() {
+export function Profile({ lang }: { lang: Locale }) {
+  const { approach, keyFacts, profileBlocks, sections } = getContent(lang);
+  const ui = getUi(lang).profile;
+  const { id, label } = sections.find((s) => s.key === "profile")!;
   return (
-    <Section
-      id="profil"
-      label="Profil"
-      title="Un ingénieur qui part du métier pour aller jusqu'à la production."
-    >
+    <Section id={id} label={label} title={ui.title}>
       <div className="grid gap-y-16 lg:grid-cols-12 lg:gap-x-10">
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 self-start lg:col-span-3 lg:grid-cols-1" data-reveal>
           {keyFacts.map((f) => (
@@ -34,7 +35,7 @@ export function Profile() {
 
       <div className="mt-24 lg:mt-32 lg:grid lg:grid-cols-12 lg:gap-x-10">
         <h3 className="font-display text-2xl font-semibold tracking-tight lg:col-span-3" data-reveal>
-          Ma démarche
+          {ui.approach}
         </h3>
         <ol className="mt-8 grid gap-y-10 sm:grid-cols-2 sm:gap-x-10 lg:col-span-9 lg:mt-0 lg:grid-cols-4 lg:gap-x-6">
           {approach.map((step, i) => (
@@ -46,7 +47,7 @@ export function Profile() {
                 {i < approach.length - 1 && <span className="hidden h-px flex-1 bg-strong lg:block" />}
               </div>
               <h4 className="mt-4 font-display text-lg font-semibold tracking-tight">
-                <span className="sr-only">Étape {i + 1} : </span>
+                <span className="sr-only">{ui.step(i + 1)}</span>
                 {step.title}
               </h4>
               <p className="mt-2 text-[0.95rem] text-muted">{step.text}</p>

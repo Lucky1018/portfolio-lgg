@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { sections } from "@/data/cv";
+import { useEffect, useMemo, useRef } from "react";
+import { getContent } from "@/data/content";
+import type { Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { scrollToTarget } from "@/lib/scroll";
 import { toggleTheme } from "@/lib/theme";
 
@@ -9,18 +11,20 @@ type Shortcut = { keys: string[]; label: string; codes: string[]; run: () => voi
 
 // Les cinq sections de la navigation, accessibles avec les touches 1 à 5.
 // `codes` = touches physiques : fonctionne en AZERTY comme en QWERTY.
-const NAV_SECTIONS = sections.filter((s) => s.nav);
-
-const SHORTCUTS: Shortcut[] = [
-  ...NAV_SECTIONS.map((s, i) => ({
-    keys: [String(i + 1)],
-    label: `Aller à « ${s.label} »`,
-    codes: [`Digit${i + 1}`, `Numpad${i + 1}`],
-    run: () => scrollToTarget(`#${s.id}`),
-  })),
-  { keys: ["H"], label: "Revenir en haut de la page", codes: ["KeyH"], run: () => scrollToTarget("top") },
-  { keys: ["T"], label: "Passer en thème clair ou sombre", codes: ["KeyT"], run: toggleTheme },
-];
+function shortcutsFor(lang: Locale): Shortcut[] {
+  const t = getUi(lang).shortcuts;
+  const nav = getContent(lang).sections.filter((s) => s.nav);
+  return [
+    ...nav.map((s, i) => ({
+      keys: [String(i + 1)],
+      label: t.goTo(s.label),
+      codes: [`Digit${i + 1}`, `Numpad${i + 1}`],
+      run: () => scrollToTarget(`#${s.id}`),
+    })),
+    { keys: ["H"], label: t.top, codes: ["KeyH"], run: () => scrollToTarget("top") },
+    { keys: ["T"], label: t.theme, codes: ["KeyT"], run: toggleTheme },
+  ];
+}
 
 function isTyping(target: EventTarget | null) {
   return (
@@ -41,8 +45,11 @@ const iconButton =
   "size-11 shrink-0 items-center justify-center rounded-md text-fg/80 transition-colors hover:bg-panel hover:text-fg";
 
 /** Bouton « Raccourcis » + boîte de dialogue + écoute globale du clavier. */
-export function Shortcuts() {
+export function Shortcuts({ lang }: { lang: Locale }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const ui = getUi(lang);
+  const t = ui.shortcuts;
+  const SHORTCUTS = useMemo(() => shortcutsFor(lang), [lang]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -63,7 +70,7 @@ export function Shortcuts() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [SHORTCUTS]);
 
   return (
     <>
@@ -71,10 +78,10 @@ export function Shortcuts() {
         type="button"
         onClick={() => dialog.current?.showModal()}
         aria-haspopup="dialog"
-        title="Raccourcis clavier (?)"
+        title={t.button}
         className={`${iconButton} hidden lg:inline-flex`}
       >
-        <span className="sr-only">Raccourcis clavier</span>
+        <span className="sr-only">{t.title}</span>
         <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5">
           <rect x="2.5" y="6" width="19" height="12" rx="2" />
           <path
@@ -93,14 +100,14 @@ export function Shortcuts() {
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-6">
             <h2 id="raccourcis-titre" className="font-display text-2xl font-semibold tracking-tight">
-              Raccourcis clavier
+              {t.title}
             </h2>
             <button
               type="button"
               onClick={() => dialog.current?.close()}
               className="-mt-1 -mr-2 rounded-md px-3 py-1.5 text-sm text-muted hover:text-fg"
             >
-              Fermer
+              {ui.close}
             </button>
           </div>
 
@@ -116,15 +123,15 @@ export function Shortcuts() {
               </div>
             ))}
             <div className="flex items-center justify-between gap-6 py-3">
-              <dt className="text-fg/85">Afficher ou masquer cette liste</dt>
+              <dt className="text-fg/85">{t.toggleList}</dt>
               <dd>
                 <Kbd>?</Kbd>
               </dd>
             </div>
             <div className="flex items-center justify-between gap-6 py-3">
-              <dt className="text-fg/85">Fermer cette fenêtre</dt>
+              <dt className="text-fg/85">{t.closeWindow}</dt>
               <dd>
-                <Kbd>Échap</Kbd>
+                <Kbd>{t.esc}</Kbd>
               </dd>
             </div>
           </dl>
@@ -135,10 +142,11 @@ export function Shortcuts() {
 }
 
 /** Bouton thème clair / sombre (l'icône suit le thème actif, sans attendre React). */
-export function ThemeToggle() {
+export function ThemeToggle({ lang }: { lang: Locale }) {
+  const t = getUi(lang).shortcuts;
   return (
-    <button type="button" onClick={toggleTheme} title="Thème clair ou sombre (T)" className={`${iconButton} inline-flex`}>
-      <span className="sr-only">Passer en thème clair ou sombre</span>
+    <button type="button" onClick={toggleTheme} title={t.themeButton} className={`${iconButton} inline-flex`}>
+      <span className="sr-only">{t.theme}</span>
       {/* Soleil (affiché en thème sombre) */}
       <svg
         aria-hidden

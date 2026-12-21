@@ -1,4 +1,5 @@
-import { manifesto } from "@/data/cv";
+import { getContent } from "@/data/content";
+import type { Locale } from "@/i18n/config";
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -32,16 +33,18 @@ function Layers({ level, total }: { level: number; total: number }) {
  * Manifeste : la vision en deux phrases, puis les principes, du cœur métier
  * vers l'extérieur - chaque pictogramme montre la couche concernée.
  */
-export function Manifesto() {
+export function Manifesto({ lang }: { lang: Locale }) {
+  const { manifesto, sections } = getContent(lang);
   const { title, principles } = manifesto;
+  const { id, label } = sections.find((s) => s.key === "manifesto")!;
   return (
-    <section id="manifeste" aria-labelledby="manifeste-titre" className="scroll-mt-16 border-t border-rule py-24 lg:py-36">
+    <section id={id} aria-labelledby={`${id}-titre`} className="scroll-mt-16 border-t border-rule py-24 lg:py-36">
       <div className="wrap">
         <div className="grid gap-y-6 lg:grid-cols-12 lg:gap-x-10">
           <p className="note pt-3 lg:col-span-3" data-reveal>
-            Manifeste
+            {label}
           </p>
-          <h2 id="manifeste-titre" data-split className="display text-[clamp(2.6rem,7vw,6.2rem)] lg:col-span-9">
+          <h2 id={`${id}-titre`} data-split className="display text-[clamp(2.6rem,7vw,6.2rem)] lg:col-span-9">
             {title[0]}
             <br />
             <span className="text-muted">{title[1]}</span>

@@ -2,13 +2,16 @@
 
 import { useRef } from "react";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import type { Locale } from "@/i18n/config";
+import { getUi } from "@/i18n/ui";
 import { scrollToTarget } from "@/lib/scroll";
 
 // Règle graduée fixée à droite : une graduation tous les 2 %, un repère chiffré tous les 20 %.
 // Le curseur indique la progression de lecture ; au survol, il devient un bouton « haut de page ».
 const TICKS = Array.from({ length: 51 }, (_, i) => i * 2);
 
-export function Ruler() {
+export function Ruler({ lang }: { lang: Locale }) {
+  const t = getUi(lang).ruler;
   const root = useRef<HTMLDivElement>(null);
   const marker = useRef<HTMLButtonElement>(null);
   const num = useRef<HTMLSpanElement>(null);
@@ -51,8 +54,8 @@ export function Ruler() {
         className="ruler-marker"
         style={{ top: "0%" }}
         onClick={() => scrollToTarget("top")}
-        aria-label="Revenir en haut de la page"
-        title="Revenir en haut"
+        aria-label={t.label}
+        title={t.title}
       >
         <span className="ruler-chip">
           <span ref={num} className="ruler-num">
