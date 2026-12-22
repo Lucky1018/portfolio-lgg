@@ -169,10 +169,45 @@ const projectText: Record<string, ProjectText> = {
     summary:
       "A fintech programme of the GIM-UEMOA ecosystem: 35 platforms built with a hexagonal architecture on Spring Boot, an isolated business core and interchangeable integrations.",
     role: "Design and development",
-    context: "A fintech programme of the GIM-UEMOA ecosystem (GIMpay), made up of 35 platforms.",
+    context:
+      "GIMpay is a regional ecosystem of financial and digital services, designed and operated by GIM-UEMOA. It serves banks, microfinance institutions, fintechs, public Treasuries, merchants and other contributors. The programme has 35 platforms, built by a cross-functional team at IT CENTREX.",
+    problem:
+      "A digital payment offering relies on many building blocks (user identity and KYC, wallets, subscriptions, operations, terminals, notifications, archiving) that must talk to the systems of the contributing banks, with strict security and traceability requirements.",
+    objectives: [
+      "Accelerate digitalisation: give contributors ready-to-use digital channels, including mobile and web SuperApps, and ease their access to digital financial services",
+      "Grow transaction volumes: encourage new uses, widen acceptance networks and increase the transactions processed by the ecosystem",
+      "Create and share value: sell trusted digital services, distribute third-party services and share the revenue from billing them",
+    ],
+    solution:
+      "A modular, open and interoperable architecture: each contributor uses shared technology capabilities, distributes its own services and builds on those offered by third parties. In practice, a split into independent platforms, each owning one domain and exposing documented REST APIs and an administration interface. Identity and access rights are centralised in a security portal backed by Keycloak.",
     architecture:
-      "Hexagonal architecture (Ports & Adapters): business rules stay independent of databases, security and interfaces, which are plugged in through adapters. Identity and access are managed with Keycloak.",
-    technologies: ["Java", "Spring Boot", "Hexagonal architecture", "Keycloak"],
+      "Each platform follows the hexagonal architecture (Ports & Adapters) in two Maven modules: a pure Java domain (models, services, ports) and adapters (REST APIs, JPA persistence, JSF / PrimeFaces interface). APIs are protected by JWT tokens issued by Keycloak (OAuth2 / OpenID Connect).",
+    responsibilities: [
+      "Design and development of several platforms: user identity verification (KYC), identity documents by country, file archiving and transfer, SMS, e-mail and WhatsApp notifications, terminal management",
+      "Contributions to the operations, subscriptions and payment wallet platforms, and to the contributor registry",
+      "REST APIs documented with OpenAPI and JSF / PrimeFaces administration interfaces: dashboards, dynamic menus, guided tours",
+      "Integration of the security portal (Keycloak) into the platforms and user profile management",
+      "Traceability: action logging and log tagging",
+      "Integration of an SMS provider, JasperReports reports and API integration tests",
+    ],
+    results: [
+      "A shared foundation reused from one platform to the next: hexagonal architecture, Keycloak security, administration interface",
+    ],
+    technologies: [
+      "Java 17",
+      "Spring Boot 3",
+      "Hexagonal architecture",
+      "Spring Security",
+      "OAuth2 / OIDC",
+      "Keycloak",
+      "JWT",
+      "Spring Data JPA",
+      "MariaDB",
+      "JSF / PrimeFaces",
+      "OpenAPI",
+      "JasperReports",
+      "JUnit 5",
+    ],
   },
   "bdt-finance": {
     tagline: "Management and sale of Treasury bills and bonds",
@@ -193,10 +228,31 @@ const projectText: Record<string, ProjectText> = {
   synotav3: {
     tagline: "Credit scoring for bank loan decisions",
     sector: "Banking, credit",
-    period: "Since 2022",
-    summary: "An application that scores companies to support bank loan decisions.",
+    period: "2023 - 2024",
+    summary: "An application that scores companies and individuals to support bank loan decisions.",
     role: "Delivery",
-    context: "Scoring the companies that apply for a loan, to inform the bank's decision.",
+    context:
+      "Scoring the companies and individuals that apply for a loan, to inform the bank's decision. Built by a team at IT CENTREX.",
+    problem:
+      "A loan application passes through many hands (account manager, branch manager, credit and risk analysts, risk management, credit committee). Each step must rely on an objective score of the client, computed from its financial statements and configurable qualitative criteria.",
+    solution:
+      "A web application that tracks each loan application from step to step, computes the client's score from configurable grids and produces a scoring report.",
+    features: [
+      "Approval workflow for the application, from data entry to the committee decision and the loan set-up",
+      "Import of financial statements from Excel and computation of financial ratios",
+      "Scoring based on evaluation factors, qualitative questions, penalties and score ranges, all configurable",
+      "PDF scoring report with a QR code, and export of scores to the bank's system",
+    ],
+    architecture:
+      "A Spring Boot application built on the MVC architecture: models (JPA entities), JSF / PrimeFaces views and controllers (managed beans), backed by a layer of services, repositories, DTOs and mappers.",
+    responsibilities: [
+      "Assigning account managers, credit analysts and risk analysts to loan applications",
+      "Credit committee dashboard",
+      "Financial ratios with three levels of references, ratios specific to very small businesses, and qualitative questions",
+      "Management of scores, score ranges and penalties by company category",
+      "Financial statement settings, input validation and organisation of the settings screens",
+      "Scoring report with a QR code, document viewing and score export",
+    ],
   },
   "unic-digital-proxy": {
     tagline: "Digital banking services",
