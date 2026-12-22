@@ -34,7 +34,7 @@ export function Expertise({ lang }: { lang: Locale }) {
     >
       <div className="grid gap-y-12 lg:grid-cols-12 lg:gap-x-10">
         {/* Schéma : grand format sur ordinateur, vertical sur mobile */}
-        <div className="lg:sticky lg:top-24 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:self-start">
+        <div className="expertise-pin lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:self-start">
           <figure ref={figure} data-diagram className="blueprint rounded-lg border border-rule p-3 sm:p-5">
             <SystemDiagram lang={lang} variant="wide" focus={focus} title={DIAGRAM_TITLE} className="hidden w-full md:block" />
             <SystemDiagram lang={lang} variant="tall" focus={focus} title={DIAGRAM_TITLE} className="mx-auto w-full max-w-[24rem] md:hidden" />

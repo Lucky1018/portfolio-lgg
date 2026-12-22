@@ -46,6 +46,7 @@ function caseSections(p: Project, t: Ui["project"]) {
     { title: t.problem, text: p.problem },
     { title: t.objectives, list: p.objectives },
     { title: t.solution, text: p.solution },
+    { title: t.features, list: p.features },
     { title: t.architecture, text: p.architecture },
     { title: t.responsibilities, list: p.responsibilities },
     { title: t.results, list: p.results },

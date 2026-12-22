@@ -93,12 +93,12 @@ main[tabindex="-1"]:focus {
   max-width: 1320px;
   padding-inline: 1.25rem;
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .wrap {
     padding-inline: 2rem;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .wrap {
     padding-inline: 3rem;
   }
@@ -221,7 +221,7 @@ main[tabindex="-1"]:focus {
   -webkit-mask-image: linear-gradient(to bottom, transparent 35%, #000 95%);
   mask-image: linear-gradient(to bottom, transparent 35%, #000 95%);
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .hero-backdrop {
     -webkit-mask-image: linear-gradient(to right, transparent 40%, rgb(0 0 0 / 0.3) 58%, #000 86%);
     mask-image: linear-gradient(to right, transparent 40%, rgb(0 0 0 / 0.3) 58%, #000 86%);
@@ -343,6 +343,20 @@ dialog::backdrop {
   stroke: var(--copper);
 }
 
+/* Schéma de la section Expertise, épinglé pendant la lecture des domaines, seulement
+   si la fenêtre est assez haute pour l'afficher en entier (page zoomée, petit portable). */
+@media (min-width: 64rem) and (min-height: 540px) {
+  .expertise-pin {
+    position: sticky;
+    top: 1rem;
+  }
+}
+@media (min-width: 64rem) and (min-height: 640px) {
+  .expertise-pin {
+    top: 6rem;
+  }
+}
+
 /* ============================================================
    Règle graduée (progression de lecture), à droite de l'écran
    ============================================================ */
@@ -352,13 +366,20 @@ dialog::backdrop {
   right: 6px;
   z-index: 40;
   display: none;
-  width: 3.5rem;
+  /* Zone de survol limitée aux graduations : sur écran moyen (ou page zoomée), la marge
+     ne fait que 2 à 3 rem et une zone plus large capterait les clics sur le texte. */
+  width: 1.5rem;
   height: min(46vh, 420px);
   transform: translateY(-50%);
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .ruler {
     display: block;
+  }
+}
+@media (min-width: 90rem) {
+  .ruler {
+    width: 3.5rem;
   }
 }
 .ruler-tick {
@@ -392,7 +413,7 @@ dialog::backdrop {
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
-@media (min-width: 1440px) {
+@media (min-width: 90rem) {
   .ruler-label {
     display: block;
   }
@@ -430,7 +451,7 @@ dialog::backdrop {
     background-color 0.3s,
     color 0.3s;
 }
-@media (min-width: 1440px) {
+@media (min-width: 90rem) {
   .ruler-chip {
     opacity: 1;
     transform: none;
@@ -455,7 +476,7 @@ dialog::backdrop {
   background: var(--copper);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--copper) 22%, transparent);
 }
-@media (min-width: 1440px) {
+@media (min-width: 90rem) {
   .ruler-pointer {
     width: 30px;
   }

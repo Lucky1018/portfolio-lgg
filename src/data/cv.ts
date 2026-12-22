@@ -33,7 +33,7 @@ export const profile = {
   cvUrl: "/cv.pdf",
   // Ajoute tes liens quand tu veux les rendre publics ; une entrée vide n'est pas affichée.
   socials: [
-    { label: "LinkedIn", url: "" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/lucguiguemde" },
     { label: "GitHub", url: "" },
   ],
   languages: ["Français, langue maternelle", "Anglais, niveau académique"],
@@ -69,7 +69,7 @@ export const manifesto = {
 /** Chiffres clés : uniquement des faits vérifiables (CV). */
 export const keyFacts = [
   { value: "5+", label: "années d'expérience" },
-  { value: "9", label: "projets réalisés" },
+  { value: "13", label: "projets réalisés" },
   { value: "3", label: "entreprises" },
   { value: "Bac+5", label: "Master 2 génie informatique" },
 ];
@@ -180,11 +180,23 @@ export const experiences: ExperienceItem[] = [
       "Architecture hexagonale (Ports & Adapters) avec Java et Spring Boot",
       "Conception et réalisation de BDT Finance et du module SMS Banking de BDT Online",
       "Réalisation d'Enotify, de SynotaV3 et de Gproj",
+      "Conception et développement d'Unic Digital Proxy, de PowerProject et des outils d'intégration ApiExecutor et DataSync",
       "Pilotage et coordination des projets informatiques",
       "Analyse UML des systèmes et conception d'interfaces sur Figma",
       "Rédaction de spécifications fonctionnelles et techniques, documentation d'API et catalogues d'écrans",
     ],
-    projects: ["gimpay", "bdt-finance", "sms-banking", "synotav3", "enotify", "gproj"],
+    projects: [
+      "gimpay",
+      "bdt-finance",
+      "sms-banking",
+      "synotav3",
+      "unic-digital-proxy",
+      "apiexecutor",
+      "datasync",
+      "enotify",
+      "gproj",
+      "powerproject",
+    ],
   },
   {
     role: "Développeur Web",
@@ -237,6 +249,7 @@ export type Project = {
   problem?: string;
   objectives?: string[];
   solution?: string;
+  features?: string[];
   architecture?: string;
   technologies?: string[];
   responsibilities?: string[];
@@ -245,7 +258,20 @@ export type Project = {
   confidential?: boolean;
   featured?: boolean;
   /** Illustration originale du projet (voir src/components/ProjectFigure.tsx). */
-  figure: "payment" | "treasury" | "sms" | "score" | "notify" | "board" | "pos" | "energy" | "agri";
+  figure:
+    | "payment"
+    | "treasury"
+    | "sms"
+    | "score"
+    | "proxy"
+    | "executor"
+    | "sync"
+    | "notify"
+    | "board"
+    | "sheet"
+    | "pos"
+    | "energy"
+    | "agri";
 };
 
 export const projects: Project[] = [
@@ -257,12 +283,12 @@ export const projects: Project[] = [
     company: "IT CENTREX",
     period: "Depuis 2022",
     summary:
-      "Plateformes fintech de l'écosystème GIM-UEMOA, conçues en architecture hexagonale avec Spring Boot : un cœur métier isolé, des intégrations interchangeables.",
+      "Programme fintech de l'écosystème GIM-UEMOA : 35 plateformes conçues en architecture hexagonale avec Spring Boot, un cœur métier isolé et des intégrations interchangeables.",
     role: "Conception et développement",
-    context: "Plateformes fintech de l'écosystème GIM-UEMOA (GIMpay).",
+    context: "Programme fintech de l'écosystème GIM-UEMOA (GIMpay), composé de 35 plateformes.",
     architecture:
-      "Architecture hexagonale (Ports & Adapters) : les règles métier restent indépendantes des bases de données, de la sécurité et des interfaces, qui sont branchées par des adaptateurs.",
-    technologies: ["Java", "Spring Boot", "Architecture hexagonale"],
+      "Architecture hexagonale (Ports & Adapters) : les règles métier restent indépendantes des bases de données, de la sécurité et des interfaces, qui sont branchées par des adaptateurs. L'identité et les accès sont gérés par Keycloak.",
+    technologies: ["Java", "Spring Boot", "Architecture hexagonale", "Keycloak"],
     confidential: true,
     featured: true,
     figure: "payment",
@@ -277,6 +303,7 @@ export const projects: Project[] = [
     summary: "Application de gestion et de vente des bons et obligations du Trésor public.",
     role: "Conception et réalisation",
     context: "Gestion et vente des bons et obligations du Trésor public.",
+    technologies: ["Java", "Spring Boot"],
     confidential: true,
     featured: true,
     figure: "treasury",
@@ -291,6 +318,7 @@ export const projects: Project[] = [
     summary: "Module SMS Banking de la plateforme BDT Online.",
     role: "Conception et réalisation du module",
     context: "Module SMS Banking intégré à la plateforme BDT Online.",
+    technologies: ["Java", "Spring Boot"],
     confidential: true,
     featured: true,
     figure: "sms",
@@ -302,10 +330,77 @@ export const projects: Project[] = [
     sector: "Banque, crédit",
     company: "IT CENTREX",
     period: "Depuis 2022",
-    summary: "Application de notation pour l'attribution de prêts bancaires.",
+    summary: "Application de notation des entreprises pour l'attribution de prêts bancaires.",
     role: "Réalisation",
+    context: "Notation des entreprises qui demandent un prêt, pour éclairer la décision de la banque.",
+    technologies: ["Java", "Spring Boot", "JSF / PrimeFaces", "JasperReports"],
     confidential: true,
     figure: "score",
+  },
+  {
+    slug: "unic-digital-proxy",
+    title: "Unic Digital Proxy",
+    tagline: "Services de banque numérique",
+    sector: "Banque digitale",
+    company: "IT CENTREX",
+    period: "Depuis 2022",
+    summary: "Services de banque numérique : abonnements, agences, autorisations de retrait et ayants droit.",
+    role: "Conception et développement",
+    context:
+      "Services qui exposent aux canaux numériques de la banque (web, mobile) la gestion des abonnements, des agences, des autorisations de retrait et des ayants droit.",
+    architecture:
+      "Architecture hexagonale : les règles de chaque service restent dans le domaine, les canaux et le système bancaire sont branchés par des adaptateurs.",
+    technologies: ["Java", "Spring Boot", "Architecture hexagonale"],
+    confidential: true,
+    figure: "proxy",
+  },
+  {
+    slug: "apiexecutor",
+    title: "ApiExecutor",
+    tagline: "Moteur générique d'appel d'API",
+    sector: "Intégration",
+    company: "IT CENTREX",
+    period: "Depuis 2022",
+    summary:
+      "Moteur générique d'appel d'API : un nouveau partenaire s'intègre par configuration, sans nouveau code.",
+    role: "Conception et développement",
+    context: "Outil d'intégration utilisé par les plateformes GIMpay pour appeler les API de leurs partenaires.",
+    problem:
+      "Chaque partenaire (banque, service tiers) expose une API différente, avec sa propre méthode d'authentification : écrire un client par partenaire multiplie le code à maintenir.",
+    solution:
+      "Une plateforme transmet une configuration à ApiExecutor, qui exécute l'appel vers l'API du partenaire en gérant lui-même l'authentification.",
+    features: [
+      "Requête décrite par configuration : URL, verbe HTTP, en-têtes, paramètres, corps",
+      "Authentification Basic, Bearer, clé d'API ou OAuth2 (client credentials, code d'autorisation, jeton de rafraîchissement)",
+      "Cache des jetons d'accès pour éviter les authentifications inutiles",
+      "API REST documentée avec OpenAPI (Swagger)",
+    ],
+    technologies: ["Java", "Spring Boot", "REST", "OAuth2", "OpenAPI"],
+    figure: "executor",
+  },
+  {
+    slug: "datasync",
+    title: "DataSync",
+    tagline: "Synchronisation de données entre bases hétérogènes",
+    sector: "Données, réplication",
+    company: "IT CENTREX",
+    period: "Depuis 2022",
+    summary:
+      "Outil de synchronisation de données entre bases hétérogènes, qui ne réplique que les lignes modifiées.",
+    role: "Conception et développement",
+    problem:
+      "Des applications doivent partager des données stockées dans des bases de natures différentes, sans recopier des tables entières à chaque fois.",
+    solution:
+      "Des jobs relient une base source à une base destination ; des tâches planifiées répliquent chaque table et n'appliquent que les lignes modifiées.",
+    features: [
+      "Bases Oracle, MySQL, MariaDB, PostgreSQL et SQL Server",
+      "Tâches planifiées par table, avec leur propre intervalle, exécutées en parallèle",
+      "Détection des différences par clé : insertion, mise à jour ou suppression ciblée",
+      "Interface d'administration (jobs, tâches, paramètres) et journal des exécutions",
+    ],
+    architecture: "Architecture hexagonale ; accès aux bases par JDBC.",
+    technologies: ["Java", "Spring Boot", "JDBC", "JSF / PrimeFaces", "Architecture hexagonale"],
+    figure: "sync",
   },
   {
     slug: "enotify",
@@ -328,6 +423,18 @@ export const projects: Project[] = [
     summary: "Application de gestion de projet.",
     role: "Réalisation",
     figure: "board",
+  },
+  {
+    slug: "powerproject",
+    title: "PowerProject",
+    tagline: "Gestion, suivi d'évaluation et de projet",
+    sector: "Gestion de projet",
+    company: "IT CENTREX",
+    period: "Depuis 2022",
+    summary: "Application de gestion, de suivi d'évaluation et de projet, avec exports Excel.",
+    role: "Conception et développement",
+    technologies: ["Java", "Spring Boot", "JSF / PrimeFaces", "Apache POI"],
+    figure: "sheet",
   },
   {
     slug: "qserp",

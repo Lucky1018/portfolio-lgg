@@ -580,13 +580,257 @@ function Agri() {
   );
 }
 
+// ---------- Banque digitale : canaux → proxy de services → système bancaire ----------
+function Proxy({ t }: { t: Fig }) {
+  return (
+    <>
+      {/* Canaux */}
+      <g>
+        <rect x="22" y="58" width="76" height="50" rx="6" fill={C.panel} stroke={C.line} strokeWidth="1.3" />
+        <path d="M22 70h76" stroke={C.line} strokeWidth="1.1" />
+        <Lines x={32} y={80} widths={[44, 56, 30]} gap={8} />
+        <Note x={60} y={122} anchor="middle">
+          {t.web}
+        </Note>
+      </g>
+      <Phone x={40} y={136} w={42} h={74}>
+        <Lines x={48} y={156} widths={[26, 20, 24]} gap={9} />
+        <rect x="48" y="186" width="26" height="9" rx="4.5" fill={C.copper} opacity="0.85" />
+      </Phone>
+      <Note x={61} y={226} anchor="middle">
+        {t.mobile}
+      </Note>
+
+      <Flow d="M102 83C124 83 122 112 142 112" arrow="M138 108l4 4-4 4" />
+      <Flow d="M86 173C122 173 122 148 142 148" arrow="M138 144l4 4-4 4" />
+
+      {/* Proxy : un service par besoin */}
+      <rect x="146" y="58" width="112" height="146" rx="10" fill={C.canvas} stroke={C.copper} strokeWidth="1.4" />
+      {t.proxyServices.map((label, i) => (
+        <g key={label}>
+          <rect x="156" y={70 + i * 32} width="92" height="24" rx="5" fill={C.panel} stroke={C.soft} />
+          <circle cx="168" cy={82 + i * 32} r="4" fill="none" stroke={i === 2 ? C.copper : C.line} strokeWidth="1.2" />
+          <Note x={178} y={85 + i * 32}>
+            {label}
+          </Note>
+        </g>
+      ))}
+      <Note x={202} y={220} anchor="middle">
+        {t.proxy}
+      </Note>
+
+      <Flow d="M262 122H300" arrow="M296 118l4 4-4 4" />
+      <Flow d="M300 142H262" arrow="M266 138l-4 4 4 4" />
+      <Bank x={310} y={100} />
+      <Note x={340} y={172} anchor="middle">
+        {t.coreBanking}
+      </Note>
+    </>
+  );
+}
+
+// ---------- Intégration : configuration → moteur d'appel → API partenaire ----------
+function Executor({ t }: { t: Fig }) {
+  return (
+    <>
+      {/* Configuration */}
+      <g>
+        <rect x="18" y="62" width="100" height="120" rx="8" fill={C.panel} stroke={C.line} strokeWidth="1.3" />
+        <text x="28" y="80" fill={C.muted} className="font-mono" fontSize="9">
+          {"{"}
+        </text>
+        {t.configKeys.map((k, i) => (
+          <g key={k}>
+            <Note x={34} y={98 + i * 18}>
+              {k}
+            </Note>
+            <rect x="76" y={94 + i * 18} width={[30, 18, 26, 34][i]} height="3" rx="1.5" fill={i === 0 ? C.copper : C.line} />
+          </g>
+        ))}
+        <text x="28" y="174" fill={C.muted} className="font-mono" fontSize="9">
+          {"}"}
+        </text>
+        <Note x={18} y={198}>
+          {t.configuration}
+        </Note>
+      </g>
+
+      <Flow d="M122 122H146" arrow="M142 118l4 4-4 4" />
+
+      {/* Moteur : trois étapes */}
+      <rect x="150" y="56" width="104" height="132" rx="10" fill={C.canvas} stroke={C.copper} strokeWidth="1.4" />
+      {t.execSteps.map((label, i) => (
+        <g key={label}>
+          <rect x="160" y={70 + i * 36} width="84" height="26" rx="5" fill={C.panel} stroke={C.soft} />
+          <circle cx="173" cy={83 + i * 36} r="7" fill="none" stroke={i === 1 ? C.copper : C.line} strokeWidth="1.2" />
+          <text x="173" y={86 + i * 36} textAnchor="middle" fill={C.fg} className="font-mono" fontSize="7.5">
+            {i + 1}
+          </text>
+          <Note x={186} y={86 + i * 36}>
+            {label}
+          </Note>
+        </g>
+      ))}
+
+      {/* Cache des jetons */}
+      <path d="M202 188v10" stroke={C.soft} strokeWidth="1" strokeDasharray="2 2" />
+      <g>
+        <path d="M184 202v14a18 4.5 0 0 0 36 0v-14" fill={C.panel} stroke={C.line} strokeWidth="1.1" />
+        <ellipse cx="202" cy="202" rx="18" ry="4.5" fill={C.panel} stroke={C.line} strokeWidth="1.1" />
+      </g>
+      <Note x={226} y={214}>
+        {t.tokenCache}
+      </Note>
+
+      <Flow d="M258 106H300" arrow="M296 102l4 4-4 4" />
+      <Flow d="M300 140H258" arrow="M262 136l-4 4 4 4" />
+      <Note x={279} y={98} anchor="middle">
+        {t.request}
+      </Note>
+      <Note x={279} y={154} anchor="middle">
+        {t.response}
+      </Note>
+
+      {/* API partenaire */}
+      <g>
+        <rect x="304" y="82" width="78" height="84" rx="8" fill={C.panel} stroke={C.line} strokeWidth="1.3" />
+        <text x="343" y="118" textAnchor="middle" fill={C.fg} className="font-mono" fontSize="14">
+          {"{ }"}
+        </text>
+        <Lines x={322} y={132} widths={[42, 28]} gap={9} />
+        <Note x={343} y={182} anchor="middle">
+          {t.partnerApi}
+        </Note>
+      </g>
+    </>
+  );
+}
+
+/** Base de données (cylindre). */
+function Db({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <path d={`M${x} ${y}v68a32 9 0 0 0 64 0v-68`} fill={C.panel} stroke={C.line} strokeWidth="1.3" />
+      <ellipse cx={x + 32} cy={y} rx="32" ry="9" fill={C.panel} stroke={C.line} strokeWidth="1.3" />
+      <path d={`M${x} ${y + 23}a32 9 0 0 0 64 0M${x} ${y + 46}a32 9 0 0 0 64 0`} fill="none" stroke={C.soft} strokeWidth="1.1" />
+    </g>
+  );
+}
+
+// ---------- Réplication : base source → tâches planifiées → base destination ----------
+function Sync({ t }: { t: Fig }) {
+  const marks = ["+", "=", "~", "=", "−"];
+  return (
+    <>
+      <Db x={18} y={96} />
+      <Note x={50} y={196} anchor="middle">
+        {t.source}
+      </Note>
+
+      <Flow d="M88 132H118" arrow="M114 128l4 4-4 4" />
+
+      <rect x="122" y="48" width="156" height="164" rx="10" fill={C.canvas} stroke={C.copper} strokeWidth="1.4" />
+      <circle cx="140" cy="67" r="7" fill="none" stroke={C.line} strokeWidth="1.2" />
+      <path d="M140 63v4l3 2" fill="none" stroke={C.copper} strokeWidth="1.2" strokeLinecap="round" />
+      <Note x={154} y={70}>
+        {t.scheduled}
+      </Note>
+      {marks.map((m, i) => {
+        const changed = m !== "=";
+        return (
+          <g key={i}>
+            <rect x="134" y={84 + i * 23} width="132" height="17" rx="4" fill={C.panel} stroke={changed ? C.copper : C.soft} strokeWidth={changed ? 1.1 : 1} />
+            <text x="145" y={96 + i * 23} textAnchor="middle" fill={changed ? C.copper : C.muted} className="font-mono" fontSize="10">
+              {m}
+            </text>
+            <rect x="156" y={91 + i * 23} width={[34, 40, 28, 38, 30][i]} height="3" rx="1.5" fill={C.line} />
+            {t.syncOps[i] && (
+              <Note x={260} y={95 + i * 23} anchor="end">
+                {t.syncOps[i]}
+              </Note>
+            )}
+          </g>
+        );
+      })}
+
+      <Flow d="M282 132H314" arrow="M310 128l4 4-4 4" />
+      <Db x={318} y={96} />
+      <Note x={350} y={196} anchor="middle">
+        {t.target}
+      </Note>
+      <Note x={200} y={228} anchor="middle">
+        {t.runLog}
+      </Note>
+    </>
+  );
+}
+
+// ---------- Gestion et évaluation : tableau de suivi → export Excel ----------
+function Sheet({ t }: { t: Fig }) {
+  return (
+    <>
+      <g>
+        <rect x="20" y="36" width="206" height="184" rx="8" fill={C.panel} stroke={C.line} strokeWidth="1.3" />
+        <rect x="32" y="50" width="70" height="5" rx="2.5" fill={C.fg} opacity="0.7" />
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <rect x={32 + i * 64} y="66" width="56" height="34" rx="4" fill={C.canvas} stroke={C.soft} />
+            <rect x={40 + i * 64} y="76" width="24" height="5" rx="2.5" fill={i === 1 ? C.copper : C.fg} opacity="0.8" />
+            <rect x={40 + i * 64} y="88" width="38" height="3" rx="1.5" fill={C.line} />
+          </g>
+        ))}
+        {[96, 70, 110, 44].map((w, i) => (
+          <g key={i}>
+            <rect x="32" y={118 + i * 16} width="38" height="3" rx="1.5" fill={C.line} />
+            <rect x="80" y={117 + i * 16} width="132" height="5" rx="2.5" fill={C.canvas} stroke={C.soft} strokeWidth="0.8" />
+            <rect x="80" y={117 + i * 16} width={w} height="5" rx="2.5" fill={C.copper} opacity={i === 2 ? 1 : 0.55} />
+          </g>
+        ))}
+        <rect x="150" y="190" width="62" height="18" rx="5" fill={C.copper} />
+        <text x="181" y="202" textAnchor="middle" fill="var(--on-copper)" fontSize="7.5" fontWeight="600">
+          {t.exportLabel}
+        </text>
+        <Note x={20} y={236}>
+          {t.evaluation}
+        </Note>
+      </g>
+
+      <Flow d="M230 128H262" arrow="M258 124l4 4-4 4" />
+
+      {/* Classeur exporté */}
+      <g>
+        <path d="M268 50h80l20 20v140h-100z" fill={C.panel} stroke={C.line} strokeWidth="1.3" strokeLinejoin="round" />
+        <path d="M348 50v20h20" fill="none" stroke={C.line} strokeWidth="1.2" strokeLinejoin="round" />
+        <rect x="278" y="60" width="34" height="14" rx="3" fill="none" stroke={C.copper} strokeWidth="1.2" />
+        <text x="295" y="70" textAnchor="middle" fill={C.copper} className="font-mono" fontSize="7.5">
+          XLSX
+        </text>
+        <rect x="278" y="86" width="80" height="16" fill={C.copper} opacity="0.18" />
+        {[86, 102, 118, 134, 150, 166, 182, 198].map((y) => (
+          <path key={y} d={`M278 ${y}h80`} stroke={C.soft} strokeWidth="1" />
+        ))}
+        {[278, 302, 332, 358].map((x) => (
+          <path key={x} d={`M${x} 86v112`} stroke={C.soft} strokeWidth="1" />
+        ))}
+        <Note x={318} y={226} anchor="middle">
+          {t.excel}
+        </Note>
+      </g>
+    </>
+  );
+}
+
 const FIGURES: Record<Project["figure"], (props: { t: Fig }) => ReactNode> = {
   payment: Payment,
   treasury: Treasury,
   sms: Sms,
   score: Score,
+  proxy: Proxy,
+  executor: Executor,
+  sync: Sync,
   notify: Notify,
   board: Board,
+  sheet: Sheet,
   pos: Pos,
   energy: Energy,
   agri: Agri,

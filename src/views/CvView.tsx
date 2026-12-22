@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getContent } from "@/data/content";
+import { getContent, publicSocials } from "@/data/content";
 import type { Locale } from "@/i18n/config";
 import { getUi } from "@/i18n/ui";
 
@@ -11,7 +11,8 @@ export const cvMetadata: Metadata = {
 };
 
 export function CvView({ lang }: { lang: Locale }) {
-  const { education, experiences, expertise, interests, profile, site, volunteering } = getContent(lang);
+  const c = getContent(lang);
+  const { education, experiences, expertise, interests, profile, site, volunteering } = c;
   const t = getUi(lang).cv;
   return (
     <div data-theme="light" className="cv mx-auto min-h-screen max-w-[210mm] bg-white text-[10pt] leading-[1.45] text-fg">
@@ -28,6 +29,9 @@ export function CvView({ lang }: { lang: Locale }) {
             <li>{profile.email}</li>
             <li>{profile.city}</li>
             <li>{site.url.replace("https://", "")}</li>
+            {publicSocials(c).map((s) => (
+              <li key={s.label}>{s.url.replace("https://www.", "")}</li>
+            ))}
           </ul>
 
           <h2 className="mt-5 font-display text-[11pt] font-semibold">{t.expertise}</h2>

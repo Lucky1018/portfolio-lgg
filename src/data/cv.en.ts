@@ -52,7 +52,7 @@ export const manifesto: typeof fr.manifesto = {
 
 export const keyFacts: typeof fr.keyFacts = [
   { value: "5+", label: "years of experience" },
-  { value: "9", label: "projects delivered" },
+  { value: "13", label: "projects delivered" },
   { value: "3", label: "companies" },
   { value: "Master's", label: "computer engineering and networks" },
 ];
@@ -128,6 +128,7 @@ const experienceText: Record<string, Pick<ExperienceItem, "role" | "period" | "s
       "Hexagonal architecture (Ports & Adapters) with Java and Spring Boot",
       "Design and delivery of BDT Finance and of the SMS Banking module of BDT Online",
       "Delivery of Enotify, SynotaV3 and Gproj",
+      "Design and development of Unic Digital Proxy, PowerProject and the ApiExecutor and DataSync integration tools",
       "Leading and coordinating IT projects",
       "UML analysis of systems and interface design in Figma",
       "Functional and technical specifications, API documentation and screen catalogues",
@@ -158,7 +159,7 @@ const experienceText: Record<string, Pick<ExperienceItem, "role" | "period" | "s
 export const experiences: ExperienceItem[] = fr.experiences.map((x) => ({ ...x, ...experienceText[x.company] }));
 
 type ProjectText = Pick<Project, "tagline" | "sector" | "period" | "summary" | "role"> &
-  Partial<Pick<Project, "context" | "problem" | "objectives" | "solution" | "architecture" | "technologies" | "responsibilities" | "results">>;
+  Partial<Pick<Project, "context" | "problem" | "objectives" | "solution" | "features" | "architecture" | "technologies" | "responsibilities" | "results">>;
 
 const projectText: Record<string, ProjectText> = {
   gimpay: {
@@ -166,12 +167,12 @@ const projectText: Record<string, ProjectText> = {
     sector: "Fintech, card payments",
     period: "Since 2022",
     summary:
-      "Fintech platforms of the GIM-UEMOA ecosystem, built with a hexagonal architecture on Spring Boot: an isolated business core, interchangeable integrations.",
+      "A fintech programme of the GIM-UEMOA ecosystem: 35 platforms built with a hexagonal architecture on Spring Boot, an isolated business core and interchangeable integrations.",
     role: "Design and development",
-    context: "Fintech platforms of the GIM-UEMOA ecosystem (GIMpay).",
+    context: "A fintech programme of the GIM-UEMOA ecosystem (GIMpay), made up of 35 platforms.",
     architecture:
-      "Hexagonal architecture (Ports & Adapters): business rules stay independent of databases, security and interfaces, which are plugged in through adapters.",
-    technologies: ["Java", "Spring Boot", "Hexagonal architecture"],
+      "Hexagonal architecture (Ports & Adapters): business rules stay independent of databases, security and interfaces, which are plugged in through adapters. Identity and access are managed with Keycloak.",
+    technologies: ["Java", "Spring Boot", "Hexagonal architecture", "Keycloak"],
   },
   "bdt-finance": {
     tagline: "Management and sale of Treasury bills and bonds",
@@ -193,8 +194,65 @@ const projectText: Record<string, ProjectText> = {
     tagline: "Credit scoring for bank loan decisions",
     sector: "Banking, credit",
     period: "Since 2022",
-    summary: "A scoring application used to decide on bank loans.",
+    summary: "An application that scores companies to support bank loan decisions.",
     role: "Delivery",
+    context: "Scoring the companies that apply for a loan, to inform the bank's decision.",
+  },
+  "unic-digital-proxy": {
+    tagline: "Digital banking services",
+    sector: "Digital banking",
+    period: "Since 2022",
+    summary: "Digital banking services: subscriptions, branches, withdrawal authorisations and beneficiaries.",
+    role: "Design and development",
+    context:
+      "Services that give the bank's digital channels (web, mobile) access to subscriptions, branches, withdrawal authorisations and beneficiaries.",
+    architecture:
+      "Hexagonal architecture: each service's rules stay in the domain; the channels and the banking system are plugged in through adapters.",
+    technologies: ["Java", "Spring Boot", "Hexagonal architecture"],
+  },
+  apiexecutor: {
+    tagline: "A generic API call engine",
+    sector: "Integration",
+    period: "Since 2022",
+    summary: "A generic API call engine: a new partner is integrated through configuration, with no new code.",
+    role: "Design and development",
+    context: "An integration tool used by the GIMpay platforms to call their partners' APIs.",
+    problem:
+      "Each partner (bank, third-party service) exposes a different API with its own authentication method: writing one client per partner multiplies the code to maintain.",
+    solution:
+      "A platform sends a configuration to ApiExecutor, which calls the partner's API and handles authentication itself.",
+    features: [
+      "Requests described by configuration: URL, HTTP verb, headers, parameters, body",
+      "Basic, Bearer, API key or OAuth2 authentication (client credentials, authorization code, refresh token)",
+      "Access token cache to avoid needless authentication",
+      "REST API documented with OpenAPI (Swagger)",
+    ],
+  },
+  datasync: {
+    tagline: "Data synchronisation between heterogeneous databases",
+    sector: "Data, replication",
+    period: "Since 2022",
+    summary: "A tool that synchronises data between heterogeneous databases and only replicates changed rows.",
+    role: "Design and development",
+    problem:
+      "Applications need to share data stored in different kinds of databases, without copying whole tables every time.",
+    solution:
+      "Jobs link a source database to a target database; scheduled tasks replicate each table and only apply the rows that changed.",
+    features: [
+      "Oracle, MySQL, MariaDB, PostgreSQL and SQL Server databases",
+      "Scheduled tasks per table, each with its own interval, run in parallel",
+      "Key-based change detection: targeted insert, update or delete",
+      "Administration interface (jobs, tasks, settings) and run log",
+    ],
+    architecture: "Hexagonal architecture; database access through JDBC.",
+    technologies: ["Java", "Spring Boot", "JDBC", "JSF / PrimeFaces", "Hexagonal architecture"],
+  },
+  powerproject: {
+    tagline: "Management, evaluation and project tracking",
+    sector: "Project management",
+    period: "Since 2022",
+    summary: "An application for management, evaluation tracking and project tracking, with Excel exports.",
+    role: "Design and development",
   },
   enotify: {
     tagline: "Managing and sending SMS and e-mail",
