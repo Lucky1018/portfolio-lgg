@@ -337,11 +337,33 @@ export const projects: Project[] = [
         period: "2025",
         summary: "Application de gestion et de vente des bons et obligations du Trésor public.",
         role: "Conception et réalisation",
-        context: "Gestion et vente des bons et obligations du Trésor public.",
+        context:
+            "Gestion et vente des bons et obligations du Trésor public, à travers un réseau de points de vente. Application développée par une équipe d'IT CENTREX.",
+        problem:
+            "La vente de titres publics suit tout un cycle : souscription, paiement, émission du bulletin, versement des intérêts, remboursement à l'échéance ou par anticipation, reconduction des placements. Chaque étape doit être validée, tracée et produire des documents fiables.",
+        solution:
+            "Une application qui couvre le cycle de vie des titres, de la publication des émissions jusqu'au remboursement, avec des circuits de validation et des états générés automatiquement.",
+        features: [
+            "Publication des bons et obligations et souscription par les points de vente, y compris depuis un smartphone",
+            "Gestion des souscripteurs, importation de souscriptions et bulletins de souscription en PDF",
+            "Paiement des intérêts et du capital échu, remboursements anticipés et tableaux d'amortissement",
+            "Reconduction des placements, fichiers de paiement et tableaux de bord de suivi des ventes",
+        ],
+        architecture:
+            "Architecture hexagonale (Ports & Adapters) en deux modules Maven : un domaine en Java pur (modèles, services, ports) et des adaptateurs (API REST, persistance JPA / MariaDB, interface JSF / PrimeFaces). Les API sont sécurisées par jetons JWT.",
+        responsibilities: [
+            "Achat par titre et API REST de souscription",
+            "Génération et validation des états de reconduction",
+            "Remboursement anticipé, validation des tableaux d'amortissement et correction des bulletins de souscription",
+            "Génération et consultation des fichiers de paiement, stockage des fichiers et rapports JasperReports",
+            "Module de signature avec authentification, récupération du mot de passe et sécurité de l'application",
+            "Paramètres de base de l'application",
+        ],
         technologies: [
             "Java 17",
             "Spring Boot 3",
             "Architecture hexagonale",
+            "JWT",
             "Spring Security",
             "Spring Data JPA",
             "MariaDB",
@@ -361,7 +383,30 @@ export const projects: Project[] = [
         period: "2024 - 2025",
         summary: "Module SMS Banking de la plateforme BDT Online.",
         role: "Conception et réalisation du module",
-        context: "Module SMS Banking intégré à la plateforme BDT Online.",
+        context:
+            "Module SMS Banking intégré à la plateforme BDT Online, développé par une équipe d'IT CENTREX.",
+        problem:
+            "Les clients de la banque doivent être prévenus rapidement des événements sur leurs comptes (mouvements importants, virements, salaire disponible, chéquier ou carte disponible, incident de paiement…). Ces alertes doivent partir vers les bons destinataires, être facturées et suivies jusqu'à leur livraison.",
+        solution:
+            "Un module qui reçoit les événements du système bancaire, retrouve les abonnements concernés, compose les messages à partir de modèles et les envoie par la plateforme de notifications, en historisant chaque envoi.",
+        features: [
+            "13 types d'alertes bancaires, avec des modèles de messages à variables complétées automatiquement",
+            "Abonnements des particuliers et des entreprises, validation des demandes et résiliation",
+            "Campagnes de messages planifiées vers des groupes de destinataires importés depuis Excel, avec arrêt et redémarrage",
+            "Suivi de chaque notification (initiée, envoyée, en échec, avec la raison de l'échec) et renvoi automatique des échecs chaque heure",
+            "Facturation des abonnements et des messages selon le canal et le pays, et statistiques d'activité",
+        ],
+        architecture:
+            "Architecture hexagonale (Ports & Adapters) en deux modules Maven : un domaine en Java pur (services métier, ports) et des adaptateurs (API REST, persistance JPA / MariaDB, interface JSF / PrimeFaces). Deux adaptateurs sortants relient le module à l'API du système bancaire et à la plateforme de notifications. Des tâches planifiées gèrent le renvoi des notifications en échec.",
+        responsibilities: [
+            "Génération et envoi des alertes : collecte des destinataires abonnés, composition des messages et historisation",
+            "Intégration de l'API du système bancaire et de la plateforme de notifications",
+            "Abonnements des entreprises",
+            "Création, planification, arrêt et redémarrage des campagnes",
+            "Facturation des services",
+            "Tâches planifiées : renvoi des notifications en échec et envoi périodique du solde",
+            "Sécurité de l'application : utilisateurs et profils d'accès",
+        ],
         technologies: [
             "Java 17",
             "Spring Boot 3",
@@ -371,6 +416,7 @@ export const projects: Project[] = [
             "MariaDB",
             "JSF / PrimeFaces",
             "OpenAPI",
+            "Apache POI",
         ],
         confidential: true,
         featured: true,

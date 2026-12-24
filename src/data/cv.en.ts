@@ -212,18 +212,61 @@ const projectText: Record<string, ProjectText> = {
   "bdt-finance": {
     tagline: "Management and sale of Treasury bills and bonds",
     sector: "Finance, government securities",
-    period: "Since 2022",
+    period: "2025",
     summary: "An application to manage and sell government Treasury bills and bonds.",
     role: "Design and delivery",
-    context: "Management and sale of government Treasury bills and bonds.",
+    context:
+      "Management and sale of government Treasury bills and bonds through a network of points of sale. Built by a team at IT CENTREX.",
+    problem:
+      "Selling government securities follows a full cycle: subscription, payment, issuing the subscription form, interest payments, repayment at maturity or early, and rollover of investments. Each step must be approved, traced and produce reliable documents.",
+    solution:
+      "An application that covers the life cycle of the securities, from publishing the issues to repayment, with approval workflows and automatically generated statements.",
+    features: [
+      "Publication of bills and bonds and subscription by points of sale, including from a smartphone",
+      "Subscriber management, subscription import and PDF subscription forms",
+      "Payment of interest and matured capital, early repayments and amortisation schedules",
+      "Rollover of investments, payment files and sales dashboards",
+    ],
+    architecture:
+      "Hexagonal architecture (Ports & Adapters) in two Maven modules: a pure Java domain (models, services, ports) and adapters (REST APIs, JPA / MariaDB persistence, JSF / PrimeFaces interface). APIs are secured with JWT tokens.",
+    responsibilities: [
+      "Purchase by security and the subscription REST API",
+      "Generation and approval of rollover statements",
+      "Early repayment, approval of amortisation schedules and correction of subscription forms",
+      "Generation and viewing of payment files, file storage and JasperReports reports",
+      "Signature module with authentication, password recovery and application security",
+      "Basic application settings",
+    ],
   },
   "sms-banking": {
     tagline: "A module of the BDT Online platform",
     sector: "Online banking",
-    period: "Since 2022",
+    period: "2024 - 2025",
     summary: "The SMS Banking module of the BDT Online platform.",
     role: "Design and delivery of the module",
-    context: "SMS Banking module built into the BDT Online platform.",
+    context: "SMS Banking module built into the BDT Online platform, developed by a team at IT CENTREX.",
+    problem:
+      "The bank's clients must be told quickly about events on their accounts (large movements, transfers, salary received, chequebook or card ready, payment incident…). These alerts must reach the right recipients, be billed and be tracked until delivery.",
+    solution:
+      "A module that receives events from the banking system, finds the matching subscriptions, builds the messages from templates and sends them through the notification platform, keeping a record of every send.",
+    features: [
+      "13 types of banking alerts, with message templates whose variables are filled in automatically",
+      "Subscriptions for individuals and companies, approval of requests and cancellation",
+      "Scheduled message campaigns to recipient groups imported from Excel, which can be stopped and restarted",
+      "Tracking of every notification (initiated, sent, failed, with the failure reason) and automatic retry of failures every hour",
+      "Billing of subscriptions and messages by channel and country, and activity statistics",
+    ],
+    architecture:
+      "Hexagonal architecture (Ports & Adapters) in two Maven modules: a pure Java domain (business services, ports) and adapters (REST APIs, JPA / MariaDB persistence, JSF / PrimeFaces interface). Two outbound adapters connect the module to the banking system's API and to the notification platform. Scheduled jobs retry failed notifications.",
+    responsibilities: [
+      "Generating and sending alerts: collecting subscribed recipients, building messages and recording them",
+      "Integration of the banking system's API and of the notification platform",
+      "Company subscriptions",
+      "Creating, scheduling, stopping and restarting campaigns",
+      "Billing of the services",
+      "Scheduled jobs: retrying failed notifications and sending the balance periodically",
+      "Application security: users and access profiles",
+    ],
   },
   synotav3: {
     tagline: "Credit scoring for bank loan decisions",
